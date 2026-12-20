@@ -1,0 +1,15 @@
+{
+  "originHash" : "60e609087095b46ccff4b501e91c86a115ed12be639db578bc1b693f4aabfeb6",
+  "pins" : [
+    {
+      "identity" : "loremipsum-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/owlcoding/LoremIpsum-Swift.git",
+      "state" : {
+        "revision" : "6725a9961b56480b619c6662200bf6c401c64b82",
+        "version" : "0.7.0"
+      }
+    }
+  ],
+  "version" : 3
+}

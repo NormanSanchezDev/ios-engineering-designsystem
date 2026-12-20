@@ -1,0 +1,30 @@
+{
+  "configurations": [
+    {
+      "id": "5E0F1EF3-C324-4FCD-A085-03A38A7C4400",
+      "name": "Default",
+      "options": {}
+    },
+    {
+      "id": "F0CF2EF2-29ED-4F0B-8867-2B175A2DEF1D",
+      "name": "Thread Sanitizer",
+      "options": {
+        "threadSanitizerEnabled": true
+      }
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": true,
+    "testExecutionOrdering": "random"
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:",
+        "identifier": "ios_engineering_designsystemTests",
+        "name": "ios_engineering_designsystemTests"
+      }
+    }
+  ],
+  "version": 1
+}

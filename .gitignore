@@ -1,8 +1,55 @@
+# MARK: - macOS
+
 .DS_Store
-/.build
-/Packages
-xcuserdata/
+.AppleDouble
+.LSOverride
+
+# MARK: - Swift Package Manager
+
+.build/
+.swiftpm/
+Packages/
+
+# MARK: - Xcode
+
 DerivedData/
-.swiftpm/configuration/registries.json
-.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
-.netrc
+build/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# MARK: - Build Artifacts
+
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# MARK: - Testing
+
+*.xcresult
+coverage/
+
+# MARK: - Environment & Secrets
+
+.env
+.env.*
+!.env.example
+
+# MARK: - Editors
+
+.idea/
+.vscode/
+
+# MARK: - AI helpers
+.serena/*
+.serena/
+.claude/*
+.claude/
+.codex/
+.codex/*
+.agents/
+.agents/*
+.swiftpm/*
+.swiftpm/*

@@ -5,6 +5,9 @@ import PackageDescription
 
 let package = Package(
     name: "ios-engineering-designsystem",
+    platforms: [
+        .iOS(.v27), .macOS(.v27)
+    ],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
@@ -12,11 +15,26 @@ let package = Package(
             targets: ["ios_engineering_designsystem"]
         ),
     ],
+    dependencies: [
+        .package(
+            url: "https://github.com/owlcoding/LoremIpsum-Swift.git",
+            from: "0.7.0"
+        )
+    ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "ios_engineering_designsystem",
+            dependencies: [
+                .product(
+                    name: "LoremIpsum",
+                    package: "LoremIpsum-Swift"
+                )
+            ],
+            resources: [
+                .process("Resources")
+            ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],

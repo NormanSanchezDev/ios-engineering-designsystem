@@ -1,0 +1,7 @@
+{
+    "name": "ios-engineering-designsystem",
+    "prefix": "DS",
+    "author": "Norman Sánchez",
+    "source": "Sources/ios_engineering_designsystem",
+    "environment": "dsTheme"
+}
