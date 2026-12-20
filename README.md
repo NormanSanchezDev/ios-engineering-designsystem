@@ -168,6 +168,8 @@ Components and foundations include Xcode previews; use Live mode to try actions,
 
 The conventions used here come from [ios-engineering-skill](https://github.com/NormanSanchezDev/ios-engineering-skill).
 
+Branches and versioning are described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Known limitations
 
 - The API may change before 1.0.
