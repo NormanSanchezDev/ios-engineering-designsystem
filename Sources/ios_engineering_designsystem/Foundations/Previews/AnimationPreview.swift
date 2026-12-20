@@ -40,7 +40,7 @@ internal struct AnimationPreview: View {
             Text(verbatim: name)
                 .font(theme.typography.caption)
                 .foregroundStyle(theme.colors.textSecondary)
-            RoundedRectangle(cornerRadius: DSRadius.radious12)
+            RoundedRectangle(cornerRadius: DSRadius.radius12)
                 .fill(theme.colors.primary)
                 .frame(height: DSSpacing.spacing48)
                 .scaleEffect(isActive ? scale : 1)

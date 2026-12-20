@@ -105,11 +105,11 @@ internal struct ColorPalettePreview: View {
     
     private func swatch(_ name: String, color: Color) -> some View {
         VStack(alignment: .leading, spacing: DSSpacing.spacing8) {
-            RoundedRectangle(cornerRadius: DSRadius.radious12)
+            RoundedRectangle(cornerRadius: DSRadius.radius12)
                 .fill(color)
                 .frame(height: DSSpacing.spacing80)
                 .overlay {
-                    RoundedRectangle(cornerRadius: DSRadius.radious12)
+                    RoundedRectangle(cornerRadius: DSRadius.radius12)
                         .strokeBorder(
                             theme.colors.border,
                             lineWidth: DSSpacing.spacing1

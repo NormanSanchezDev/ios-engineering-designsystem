@@ -7,7 +7,9 @@
 
 import Foundation
 
+/// The shared radius scale.
 public enum DSRadius: Sendable {
-    static let radious12: CGFloat = 12
+    /// Corner radius of 12 points.
+    public static let radius12: CGFloat = 12
 }
 

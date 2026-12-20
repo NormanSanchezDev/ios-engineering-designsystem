@@ -35,6 +35,6 @@ public enum DSImageType: Sendable {
     }
 
     var cornerRadius: CGFloat {
-        self == .avatar ? DSHeight.avatar / 2 : DSRadius.radious12
+        self == .avatar ? DSHeight.avatar / 2 : DSRadius.radius12
     }
 }

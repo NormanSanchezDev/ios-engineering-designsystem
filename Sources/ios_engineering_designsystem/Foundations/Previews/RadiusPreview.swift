@@ -15,10 +15,10 @@ internal struct RadiusPreview: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.spacing8) {
-            Text(verbatim: "radious12: \(Int(DSRadius.radious12)) pt")
+            Text(verbatim: "radius12: \(Int(DSRadius.radius12)) pt")
                 .font(theme.typography.caption)
                 .foregroundStyle(theme.colors.textSecondary)
-            RoundedRectangle(cornerRadius: DSRadius.radious12)
+            RoundedRectangle(cornerRadius: DSRadius.radius12)
                 .fill(theme.colors.primary)
                 .frame(width: DSSpacing.spacing100, height: DSSpacing.spacing80)
         }

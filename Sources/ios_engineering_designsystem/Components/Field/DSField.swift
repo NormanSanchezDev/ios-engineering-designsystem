@@ -125,7 +125,7 @@ public struct DSField: View {
     }
 
     private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: DSRadius.radious12)
+        RoundedRectangle(cornerRadius: DSRadius.radius12)
     }
 
     private var borderColor: Color {

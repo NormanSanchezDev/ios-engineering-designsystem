@@ -25,6 +25,12 @@ ContentView()
 
 - ``DSButtonStyle``
 
+### Foundations
+
+- ``DSSpacing``
+- ``DSRadius``
+- ``DSHeight``
+
 ### Theme
 
 - ``DSTheme``
