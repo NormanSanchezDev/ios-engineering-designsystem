@@ -43,10 +43,10 @@ struct DSDialog: View {
         }
         .padding(DSSpacing.spacing24)
         .frame(maxWidth: DSWidth.dialog, alignment: .leading)
-        .background(theme.colors.surface, in: .rect(cornerRadius: DSRadius.radius12))
+        .background(theme.colors.surfaceElevated, in: .rect(cornerRadius: DSRadius.radius12))
         .overlay {
             RoundedRectangle(cornerRadius: DSRadius.radius12)
-                .strokeBorder(theme.colors.border, lineWidth: DSShapes.borderWidth)
+                .strokeBorder(theme.colors.separator, lineWidth: DSShapes.borderWidth)
         }
     }
 }

@@ -98,7 +98,7 @@ public struct DSCard<Content: View>: View {
         }
         .overlay {
             if model.type == .outlined {
-                shape.strokeBorder(theme.colors.border, lineWidth: DSShapes.borderWidth)
+                shape.strokeBorder(theme.colors.separator, lineWidth: DSShapes.borderWidth)
             }
         }
     }

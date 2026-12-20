@@ -20,22 +20,82 @@ struct ContrastTests {
         var environment = EnvironmentValues()
         environment.colorScheme = scheme
         let colors = DSTheme().colors
-        let pairs: [(String, Color, Color)] = [
-            ("textPrimary on surface", colors.textPrimary, colors.surface),
-            ("textSecondary on surface", colors.textSecondary, colors.surface),
-            ("textPrimary on surfaceVariant", colors.textPrimary, colors.surfaceVariant),
-            ("onPrimary on primary", colors.onPrimary, colors.primary),
-            ("onPrimary on error", colors.onPrimary, colors.error),
-            ("error on surface", colors.error, colors.surface)
+        let surfaces: [(String, Color)] = [
+            ("background", colors.background),
+            ("surface", colors.surface),
+            ("surfaceVariant", colors.surfaceVariant),
+            ("surfaceElevated", colors.surfaceElevated)
         ]
+        let content: [(String, Color)] = [
+            ("textPrimary", colors.textPrimary),
+            ("textSecondary", colors.textSecondary),
+            ("textTertiary", colors.textTertiary)
+        ]
+        var pairs: [(String, Color, Color)] = [
+            ("link on background", colors.link, colors.background),
+            ("link on surface", colors.link, colors.surface),
+            ("primary on surface", colors.primary, colors.surface),
+            ("onPrimary on primary", colors.onPrimary, colors.primary),
+            ("onPrimaryContainer on primaryContainer", colors.onPrimaryContainer, colors.primaryContainer),
+            ("onSecondary on secondary", colors.onSecondary, colors.secondary),
+            ("secondary on surface", colors.secondary, colors.surface),
+            ("accent on surface", colors.accent, colors.surface),
+            ("onSuccess on success", colors.onSuccess, colors.success),
+            ("success on successContainer", colors.success, colors.successContainer),
+            ("success on surface", colors.success, colors.surface),
+            ("onWarning on warning", colors.onWarning, colors.warning),
+            ("warning on warningContainer", colors.warning, colors.warningContainer),
+            ("warning on surface", colors.warning, colors.surface),
+            ("onError on error", colors.onError, colors.error),
+            ("error on errorContainer", colors.error, colors.errorContainer),
+            ("error on surface", colors.error, colors.surface),
+            ("onInfo on info", colors.onInfo, colors.info),
+            ("info on infoContainer", colors.info, colors.infoContainer),
+            ("info on surface", colors.info, colors.surface)
+        ]
+        for (surfaceName, surface) in surfaces {
+            for (contentName, text) in content {
+                pairs.append(("\(contentName) on \(surfaceName)", text, surface))
+            }
+        }
 
         for (name, foreground, background) in pairs {
-            let first = luminance(foreground.resolve(in: environment))
-            let second = luminance(background.resolve(in: environment))
-            let ratio = (max(first, second) + 0.05) / (min(first, second) + 0.05)
+            let ratio = contrastRatio(foreground, background, in: environment)
 
             #expect(ratio >= 4.5, "\(name): \(ratio)")
         }
+    }
+
+    @Test(
+        "Given the default theme, when resolving control edges, then contrast against surface is at least 3",
+        arguments: [ColorScheme.light, .dark]
+    )
+    func borderContrast(scheme: ColorScheme) {
+        var environment = EnvironmentValues()
+        environment.colorScheme = scheme
+        let colors = DSTheme().colors
+
+        let ratio = contrastRatio(colors.border, colors.surface, in: environment)
+
+        #expect(ratio >= 3, "border on surface: \(ratio)")
+    }
+
+    @Test("Given the default theme in Light, when resolving primary, then it is the brand color 7D2AE8")
+    func brandPrimary() {
+        var environment = EnvironmentValues()
+        environment.colorScheme = .light
+
+        let resolved = DSTheme().colors.primary.resolve(in: environment)
+
+        #expect(abs(resolved.red * 255 - 0x7D) < 1.5)
+        #expect(abs(resolved.green * 255 - 0x2A) < 1.5)
+        #expect(abs(resolved.blue * 255 - 0xE8) < 1.5)
+    }
+
+    private func contrastRatio(_ first: Color, _ second: Color, in environment: EnvironmentValues) -> Float {
+        let firstLuminance = luminance(first.resolve(in: environment))
+        let secondLuminance = luminance(second.resolve(in: environment))
+        return (max(firstLuminance, secondLuminance) + 0.05) / (min(firstLuminance, secondLuminance) + 0.05)
     }
 
     @Test(

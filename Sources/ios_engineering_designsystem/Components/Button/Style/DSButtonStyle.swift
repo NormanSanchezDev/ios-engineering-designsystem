@@ -87,8 +87,10 @@ public struct DSButtonStyle: ButtonStyle {
 
     private var foreground: Color {
         switch type {
-        case .primary, .destructive:
+        case .primary:
             theme.colors.onPrimary
+        case .destructive:
+            theme.colors.onError
         case .secondary, .tertiary:
             theme.colors.primary
         case .floating:

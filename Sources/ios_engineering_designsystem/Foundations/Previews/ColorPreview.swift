@@ -30,7 +30,10 @@ internal struct ColorPalettePreview: View {
                     colors: [
                         ("Primary", theme.colors.primary),
                         ("On Primary", theme.colors.onPrimary),
+                        ("Primary Container", theme.colors.primaryContainer),
+                        ("On Primary Container", theme.colors.onPrimaryContainer),
                         ("Secondary", theme.colors.secondary),
+                        ("On Secondary", theme.colors.onSecondary),
                         ("Accent", theme.colors.accent)
                     ]
                 )
@@ -40,7 +43,8 @@ internal struct ColorPalettePreview: View {
                     colors: [
                         ("Background", theme.colors.background),
                         ("Surface", theme.colors.surface),
-                        ("Surface Variant", theme.colors.surfaceVariant)
+                        ("Surface Variant", theme.colors.surfaceVariant),
+                        ("Surface Elevated", theme.colors.surfaceElevated)
                     ]
                 )
 
@@ -49,14 +53,17 @@ internal struct ColorPalettePreview: View {
                     colors: [
                         ("Text Primary", theme.colors.textPrimary),
                         ("Text Secondary", theme.colors.textSecondary),
-                        ("Text Tertiary", theme.colors.textTertiary)
+                        ("Text Tertiary", theme.colors.textTertiary),
+                        ("Text Disabled", theme.colors.textDisabled),
+                        ("Link", theme.colors.link)
                     ]
                 )
 
                 section(
                     "Borders",
                     colors: [
-                        ("Border", theme.colors.border)
+                        ("Border", theme.colors.border),
+                        ("Separator", theme.colors.separator)
                     ]
                 )
 
@@ -69,11 +76,20 @@ internal struct ColorPalettePreview: View {
                 )
 
                 section(
-                    "Semantic",
+                    "Status",
                     colors: [
                         ("Success", theme.colors.success),
+                        ("On Success", theme.colors.onSuccess),
+                        ("Success Container", theme.colors.successContainer),
                         ("Warning", theme.colors.warning),
-                        ("Error", theme.colors.error)
+                        ("On Warning", theme.colors.onWarning),
+                        ("Warning Container", theme.colors.warningContainer),
+                        ("Error", theme.colors.error),
+                        ("On Error", theme.colors.onError),
+                        ("Error Container", theme.colors.errorContainer),
+                        ("Info", theme.colors.info),
+                        ("On Info", theme.colors.onInfo),
+                        ("Info Container", theme.colors.infoContainer)
                     ]
                 )
             }

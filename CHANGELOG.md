@@ -4,6 +4,20 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- Rebuild the default palette around the brand color `#7D2AE8`, with violet-tinted neutrals and a lighter `primary` in Dark.
+- Darken the default `error`, `warning` and `success` colors so they reach 4.5:1 over their containers.
+- Dialogs use `surfaceElevated` and cards and dialogs draw their edge with `separator`.
+- Destructive buttons draw their label with `onError`.
+
+### Added
+
+- Colors `primaryContainer`, `onPrimaryContainer`, `onSecondary`, `surfaceElevated`, `textDisabled`, `link` and `separator`.
+- Status colors `info`, `onSuccess`, `onWarning`, `onError`, `onInfo` and a `Container` color for each status.
+- Contrast tests for every text pair of the palette and for control borders.
+- **Breaking:** `DSColors.init` requires the new colors.
+
 ## [0.2.1] - 2026-12-20
 
 ### Fixed
