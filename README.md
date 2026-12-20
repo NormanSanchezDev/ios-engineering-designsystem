@@ -1,0 +1,181 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <img src=".github/assets/banner-light.svg" alt="iOS Engineering Design System" width="100%">
+</picture>
+
+<p>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.1-0A66D8?style=flat-square" alt="Version 0.1.1"></a>
+  <img src="https://img.shields.io/badge/Swift-6.4-0A66D8?style=flat-square" alt="Swift 6.4">
+  <img src="https://img.shields.io/badge/platforms-iOS_27_%7C_macOS_27-0A66D8?style=flat-square" alt="iOS 27 and macOS 27">
+  <img src="https://img.shields.io/badge/SPM-compatible-0A66D8?style=flat-square" alt="Swift Package Manager">
+  <a href="LICENCE"><img src="https://img.shields.io/badge/license-MIT-0A66D8?style=flat-square" alt="MIT license"></a>
+</p>
+
+A SwiftUI Design System distributed as a Swift package. Components read their colors and typography from a theme, so each app keeps its own identity while sharing layout, behavior and accessibility.
+
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Components](#components)
+- [Theming](#theming)
+- [Tokens](#tokens)
+- [Development](#development)
+- [Known limitations](#known-limitations)
+
+## Requirements
+
+| | Minimum |
+|---|---|
+| Swift tools | 6.4 |
+| iOS | 27 |
+| macOS | 27 |
+
+## Installation
+
+The repository is private. Add your GitHub account in **Xcode › Settings › Accounts** first.
+
+### Xcode
+
+1. Choose **File › Add Package Dependencies**.
+2. Enter `https://github.com/NormanSanchezDev/ios-engineering-designsystem`.
+3. Select **Up to Next Minor Version**, starting at `0.1.1`.
+4. Add the `ios-engineering-designsystem` library to your target.
+
+### Package.swift
+
+```swift
+dependencies: [
+    .package(
+        url: "https://github.com/NormanSanchezDev/ios-engineering-designsystem.git",
+        .upToNextMinor(from: "0.1.1")
+    )
+],
+targets: [
+    .target(
+        name: "YourTarget",
+        dependencies: [
+            .product(
+                name: "ios-engineering-designsystem",
+                package: "ios-engineering-designsystem"
+            )
+        ]
+    )
+]
+```
+
+## Usage
+
+```swift
+import SwiftUI
+import ios_engineering_designsystem
+
+struct SignInView: View {
+
+    @State private var email = ""
+
+    var body: some View {
+        DSCard(model: DSCardModel(title: "Welcome", subtitle: "Sign in to continue")) {
+            DSField(
+                model: DSFieldModel(title: "Email", prompt: "name@example.com", type: .email),
+                text: $email
+            )
+            DSButton(model: DSButtonModel(title: "Continue")) {
+                signIn()
+            }
+        }
+        .padding(DSSpacing.spacing16)
+    }
+
+    private func signIn() {}
+}
+```
+
+## Components
+
+| Component | Purpose | Variants |
+|---|---|---|
+| `DSButton` | An action, with optional symbol and loading state. | `primary`, `secondary`, `tertiary`, `destructive`, `floating` |
+| `DSCard` | A surface for related content. Optional tap action, icons and background image. | `outlined`, `filled` |
+| `DSField` | A labeled input with an error message. | `text`, `email`, `password` |
+| `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
+| `DSText` | Themed text. | |
+
+`DSButtonStyle` applies the button look to a native `Button`.
+
+## Theming
+
+Define your palette once and apply it at the root of the app. Every component below picks it up.
+
+```swift
+extension DSColors {
+
+    static let brand = DSColors(
+        primary: Color("BrandPrimary"),
+        onPrimary: Color("BrandOnPrimary"),
+        secondary: Color("BrandSecondary"),
+        accent: Color("BrandAccent"),
+        background: Color("BrandBackground"),
+        surface: Color("BrandSurface"),
+        surfaceVariant: Color("BrandSurfaceVariant"),
+        textPrimary: Color("BrandTextPrimary"),
+        textSecondary: Color("BrandTextSecondary"),
+        textTertiary: Color("BrandTextTertiary"),
+        border: Color("BrandBorder"),
+        gradientStart: Color("BrandGradientStart"),
+        gradientEnd: Color("BrandGradientEnd"),
+        success: Color("BrandSuccess"),
+        warning: Color("BrandWarning"),
+        error: Color("BrandError")
+    )
+}
+```
+
+```swift
+ContentView()
+    .dsTheme(DSTheme(colors: .brand))
+```
+
+`DSColors` requires all of its colors. Without a theme, components use `DSColors.standard`, which supports Light and Dark. Typography is replaced the same way, through `DSTheme(typography:)`.
+
+## Tokens
+
+Use these for layout, so your screens line up with the components.
+
+| Type | Values |
+|---|---|
+| `DSSpacing` | `spacing1`, `spacing4`, `spacing8`, `spacing12`, `spacing16`, `spacing24`, `spacing32`, `spacing48`, `spacing80`, `spacing100` |
+| `DSRadius` | `radius12` |
+| `DSHeight` | `avatar`, `thumbnail`, `minimumTarget` |
+
+## Development
+
+```bash
+git clone https://github.com/NormanSanchezDev/ios-engineering-designsystem.git
+cd ios-engineering-designsystem
+open Package.swift
+```
+
+Run the test plan:
+
+```bash
+xcodebuild test \
+  -scheme ios-engineering-designsystem \
+  -testPlan ios-engineering-designsystem \
+  -destination platform=macOS
+```
+
+Components and foundations include Xcode previews; use Live mode to try actions, states and motion. API documentation is built with **Product › Build Documentation**.
+
+The conventions used here come from [ios-engineering-skill](https://github.com/NormanSanchezDev/ios-engineering-skill).
+
+## Known limitations
+
+- The API may change before 1.0.
+- Opacity, animation and shape values are internal.
+- watchOS and visionOS are not supported yet. watchOS does not build because of the `LoremIpsum-Swift` dependency.
+- `DSText` does not apply its text type.
+- Liquid Glass, motion and VoiceOver have not been reviewed on a device.
+
+## License
+
+[MIT](LICENCE) © 2026 Norman Sánchez
