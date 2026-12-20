@@ -43,6 +43,13 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSCommonHeader``
 - ``DSCommonHeaderModel``
 - ``DSChildrenView``
+- ``DSSheetModel``
+- ``DSDialogModel``
+- ``DSLottie``
+- ``DSLottieModel``
+- ``DSLottieSource``
+- ``DSVideo``
+- ``DSVideoModel``
 
 ### Styles
 

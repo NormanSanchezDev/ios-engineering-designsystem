@@ -20,6 +20,16 @@ internal struct WidthPreview: View {
                 .foregroundStyle(theme.colors.textSecondary)
             theme.colors.primary
                 .frame(width: DSWidth.popover, height: DSSpacing.spacing16)
+            Text(verbatim: "dialog: \(Int(DSWidth.dialog)) pt")
+                .font(theme.typography.caption)
+                .foregroundStyle(theme.colors.textSecondary)
+            theme.colors.primary
+                .frame(width: DSWidth.dialog, height: DSSpacing.spacing16)
+            Text(verbatim: "sheet: \(Int(DSWidth.sheet)) pt")
+                .font(theme.typography.caption)
+                .foregroundStyle(theme.colors.textSecondary)
+            theme.colors.primary
+                .frame(width: DSWidth.sheet, height: DSSpacing.spacing16)
         }
     }
 }

@@ -102,6 +102,10 @@ struct SignInView: View {
 | `DSField` | A labeled input with an error message. | `text`, `email`, `password` |
 | `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
 | `DSText` | Text with a semantic style from the theme. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |
+| `DSLottie` | A Lottie animation from a bundle or URL. Respects Reduce Motion. | |
+| `DSVideo` | A video player with system controls, autoplay, loop and mute. | |
+| `showDSSheet` | A sheet with title, close button and scrollable content. | |
+| `showDSDialog` | A themed modal dialog with one or two actions. | |
 
 `DSButtonStyle` applies the button look to a native `Button`.
 

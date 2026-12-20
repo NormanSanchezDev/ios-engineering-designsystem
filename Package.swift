@@ -19,6 +19,10 @@ let package = Package(
         .package(
             url: "https://github.com/owlcoding/LoremIpsum-Swift.git",
             from: "0.7.0"
+        ),
+        .package(
+            url: "https://github.com/airbnb/lottie-spm.git",
+            from: "4.6.1"
         )
     ],
     targets: [
@@ -30,6 +34,10 @@ let package = Package(
                 .product(
                     name: "LoremIpsum",
                     package: "LoremIpsum-Swift"
+                ),
+                .product(
+                    name: "Lottie",
+                    package: "lottie-spm"
                 )
             ],
             resources: [
