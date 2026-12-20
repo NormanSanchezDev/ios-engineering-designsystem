@@ -160,6 +160,26 @@ ContentView()
 
 `DSColors` requires all of its colors. Without a theme, components use `DSColors.standard`, which supports Light and Dark. Typography is replaced the same way, through `DSTheme(typography:)`.
 
+To use your brand font, describe the family with `DSFont`. Your app adds and registers the font files; the names are PostScript names. A name that is not registered falls back to the system font.
+
+```swift
+extension DSFont {
+
+    static let brand = DSFont(
+        regular: "Inter-Regular",
+        semibold: "Inter-SemiBold",
+        bold: "Inter-Bold"
+    )
+}
+```
+
+```swift
+ContentView()
+    .dsTheme(DSTheme(colors: .brand, typography: DSTypography(font: .brand)))
+```
+
+For one style only, pass it to `DSTypography(body:)` and the other parameters of that initializer.
+
 ## Tokens
 
 Use these for layout, so your screens line up with the components.

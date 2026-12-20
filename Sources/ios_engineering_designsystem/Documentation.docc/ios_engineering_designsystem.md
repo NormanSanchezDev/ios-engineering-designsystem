@@ -67,3 +67,5 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSTheme``
 - ``DSColors``
 - ``DSTypography``
+- ``DSFont``
+- ``DSFontSize``

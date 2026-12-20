@@ -82,4 +82,69 @@ public struct DSTypography: Sendable {
         self.footnote = footnote
         self.overline = overline
     }
+
+    /// Creates the typography of a font family.
+    ///
+    /// The custom sizes match the default iOS text sizes and scale with Dynamic Type on
+    /// every platform. ``DSFont/system`` gives the same result as the default typography.
+    ///
+    /// - Parameter font: The font family of every semantic style.
+    public init(font: DSFont) {
+        guard
+            let regular = font.regular,
+            let semibold = font.semibold,
+            let bold = font.bold
+        else {
+            self.init()
+            return
+        }
+
+        self.init(
+            title: .custom(
+                semibold,
+                size: DSFontSize.headline,
+                relativeTo: .headline
+            ),
+            body: .custom(
+                regular,
+                size: DSFontSize.body,
+                relativeTo: .body
+            ),
+            label: .custom(
+                regular,
+                size: DSFontSize.subheadline,
+                relativeTo: .subheadline
+            ),
+            caption: .custom(
+                regular,
+                size: DSFontSize.caption,
+                relativeTo: .caption
+            ),
+            heading: .custom(
+                bold,
+                size: DSFontSize.title,
+                relativeTo: .title
+            ),
+            heading2: .custom(
+                bold,
+                size: DSFontSize.title2,
+                relativeTo: .title2
+            ),
+            heading3: .custom(
+                bold,
+                size: DSFontSize.title3,
+                relativeTo: .title3
+            ),
+            footnote: .custom(
+                regular,
+                size: DSFontSize.footnote,
+                relativeTo: .footnote
+            ),
+            overline: .custom(
+                regular,
+                size: DSFontSize.caption2,
+                relativeTo: .caption2
+            )
+        )
+    }
 }
