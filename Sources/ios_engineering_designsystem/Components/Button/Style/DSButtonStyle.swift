@@ -35,12 +35,18 @@ public struct DSButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
     private let type: DSButtonType
+    private let isIconOnly: Bool
 
     /// Creates a button style.
     ///
     /// - Parameter type: The semantic variant.
     public init(type: DSButtonType) {
+        self.init(type: type, isIconOnly: false)
+    }
+
+    init(type: DSButtonType, isIconOnly: Bool) {
         self.type = type
+        self.isIconOnly = isIconOnly
     }
 
     /// Builds the styled button.
@@ -58,7 +64,7 @@ public struct DSButtonStyle: ButtonStyle {
         let content = label
             .foregroundStyle(foreground)
             .tint(foreground)
-            .padding(.horizontal, DSSpacing.spacing16)
+            .padding(.horizontal, isIconOnly ? 0 : DSSpacing.spacing16)
             .contentShape(.capsule)
         if type == .tertiary {
             content

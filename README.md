@@ -17,6 +17,7 @@ A SwiftUI Design System distributed as a Swift package. Components read their co
 - [Installation](#installation)
 - [Usage](#usage)
 - [Components](#components)
+- [Localization](#localization)
 - [Theming](#theming)
 - [Tokens](#tokens)
 - [Development](#development)
@@ -95,12 +96,30 @@ struct SignInView: View {
 | Component | Purpose | Variants |
 |---|---|---|
 | `DSButton` | An action, with optional symbol and loading state. | `primary`, `secondary`, `tertiary`, `destructive`, `floating` |
+| `DSCarousel` | Horizontal or vertical scrolling strip for any content. | `intrinsic`, `prominent`, `page` items |
 | `DSCard` | A surface for related content. Optional tap action, icons and background image. | `outlined`, `filled` |
+| `DSIconButton` | A round symbol-only action with a required VoiceOver label. | Same as `DSButton` |
 | `DSField` | A labeled input with an error message. | `text`, `email`, `password` |
 | `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
 | `DSText` | Themed text. | |
 
 `DSButtonStyle` applies the button look to a native `Button`.
+
+## Localization
+
+Every text a component receives is a `LocalizedStringResource`, which carries the bundle it belongs to. The package ships no strings of its own: translations live in your app.
+
+A literal is looked up in the main bundle, so your app's `Localizable` works with no extra code:
+
+```swift
+DSButtonModel(title: "Continue")
+```
+
+From a framework or a package module, pass that module's bundle:
+
+```swift
+DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
+```
 
 ## Theming
 
@@ -145,7 +164,7 @@ Use these for layout, so your screens line up with the components.
 |---|---|
 | `DSSpacing` | `spacing1`, `spacing4`, `spacing8`, `spacing12`, `spacing16`, `spacing24`, `spacing32`, `spacing48`, `spacing80`, `spacing100` |
 | `DSRadius` | `radius12` |
-| `DSHeight` | `avatar`, `thumbnail`, `minimumTarget` |
+| `DSHeight` | `avatar`, `thumbnail`, `carousel`, `minimumTarget` |
 
 ## Development
 

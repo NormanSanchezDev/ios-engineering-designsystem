@@ -10,10 +10,10 @@ import SwiftUI
 /// Configuration of ``DSField``.
 public struct DSFieldModel {
 
-    let title: LocalizedStringKey
-    let prompt: LocalizedStringKey?
+    let title: LocalizedStringResource
+    let prompt: LocalizedStringResource?
     let type: DSFieldType
-    let errorMessage: LocalizedStringKey?
+    let errorMessage: LocalizedStringResource?
 
     /// Creates a field configuration.
     ///
@@ -23,10 +23,10 @@ public struct DSFieldModel {
     ///   - type: The kind of value.
     ///   - errorMessage: Explains why the value is not valid.
     public init(
-        title: LocalizedStringKey,
-        prompt: LocalizedStringKey? = nil,
+        title: LocalizedStringResource,
+        prompt: LocalizedStringResource? = nil,
         type: DSFieldType = .text,
-        errorMessage: LocalizedStringKey? = nil
+        errorMessage: LocalizedStringResource? = nil
     ) {
         self.title = title
         self.prompt = prompt

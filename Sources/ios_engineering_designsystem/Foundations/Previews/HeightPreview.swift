@@ -17,7 +17,8 @@ internal struct HeightPreview: View {
         ("minimumTarget", DSHeight.minimumTarget),
         ("avatar", DSHeight.avatar),
         ("height80", CGFloat(DSHeight.height80)),
-        ("thumbnail", DSHeight.thumbnail)
+        ("thumbnail", DSHeight.thumbnail),
+        ("carousel", DSHeight.carousel)
     ]
 
     var body: some View {

@@ -10,7 +10,7 @@ import SwiftUI
 /// Configuration of ``DSButton``.
 public struct DSButtonModel {
 
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     let type: DSButtonType
     let systemImage: String?
     let isLoading: Bool
@@ -23,7 +23,7 @@ public struct DSButtonModel {
     ///   - systemImage: A decorative SF Symbol shown before the title.
     ///   - isLoading: Whether the action is in progress.
     public init(
-        title: LocalizedStringKey,
+        title: LocalizedStringResource,
         type: DSButtonType = .primary,
         systemImage: String? = nil,
         isLoading: Bool = false
