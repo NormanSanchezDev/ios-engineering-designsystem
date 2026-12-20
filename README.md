@@ -125,6 +125,17 @@ From a framework or a package module, pass that module's bundle:
 DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 ```
 
+## Documentation
+
+Every public symbol has a DocC page, and the landing page groups them by purpose: text, buttons, containers, input and media, sheets and dialogs, foundations and theme.
+
+From an app that depends on this package, in Xcode:
+
+1. Choose **Product ▸ Build Documentation** (⌃⇧⌘D) once, so Xcode builds the package pages.
+2. Open **Help ▸ Developer Documentation** and look for `ios_engineering_designsystem` in the sidebar.
+
+Without building, option-click any symbol in your code to read its summary in Quick Help.
+
 ## Theming
 
 Define your palette once and apply it at the root of the app. Every component below picks it up.

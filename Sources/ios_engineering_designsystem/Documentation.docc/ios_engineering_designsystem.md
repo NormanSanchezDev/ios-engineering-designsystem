@@ -4,6 +4,15 @@ Reusable SwiftUI components with semantic tokens and an injectable theme.
 
 ## Overview
 
+Import the module and use a component. Every component takes a model that describes it, so
+`DSText` takes a ``DSTextModel`` and `DSButton` takes a ``DSButtonModel``.
+
+```swift
+import ios_engineering_designsystem
+
+DSText(model: DSTextModel(text: "Monthly report", textType: .title))
+```
+
 Components read colors and typography from ``DSTheme``. Apply a custom theme to a view
 hierarchy with the `dsTheme(_:)` modifier.
 
@@ -11,6 +20,9 @@ hierarchy with the `dsTheme(_:)` modifier.
 ContentView()
     .dsTheme(DSTheme(typography: DSTypography(title: .title2)))
 ```
+
+Sheets and dialogs are shown with the `showDSSheet` and `showDSDialog` view modifiers, listed under
+the extensions of `SwiftUI.View` at the bottom of this module.
 
 ## Localization
 
@@ -30,30 +42,53 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 
 ## Topics
 
-### Components
+### Text
+
+- ``DSText``
+- ``DSTextModel``
+- ``DSTextType``
+
+### Buttons
 
 - ``DSButton``
-- ``DSCarousel``
+- ``DSButtonModel``
+- ``DSButtonType``
+- ``DSButtonStyle``
 - ``DSIconButton``
+- ``DSIconButtonModel``
+
+### Containers
+
 - ``DSCard``
-- ``DSField``
-- ``DSImage``
-- ``DSText``
+- ``DSCardModel``
+- ``DSCardType``
+- ``DSCardBackground``
+- ``DSCarousel``
+- ``DSCarouselModel``
+- ``DSCarouselItemSize``
 - ``DSBackground``
+- ``DSChildrenView``
 - ``DSCommonHeader``
 - ``DSCommonHeaderModel``
-- ``DSChildrenView``
-- ``DSSheetModel``
-- ``DSDialogModel``
+
+### Input and media
+
+- ``DSField``
+- ``DSFieldModel``
+- ``DSFieldType``
+- ``DSImage``
+- ``DSImageModel``
+- ``DSImageType``
 - ``DSLottie``
 - ``DSLottieModel``
 - ``DSLottieSource``
 - ``DSVideo``
 - ``DSVideoModel``
 
-### Styles
+### Sheets and dialogs
 
-- ``DSButtonStyle``
+- ``DSSheetModel``
+- ``DSDialogModel``
 
 ### Foundations
 
@@ -61,6 +96,10 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSRadius``
 - ``DSHeight``
 - ``DSWidth``
+- ``DSOpacity``
+- ``DSAnimation``
+- ``DSShapes``
+- ``DSFontSize``
 
 ### Theme
 
@@ -68,4 +107,7 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSColors``
 - ``DSTypography``
 - ``DSFont``
-- ``DSFontSize``
+
+### Utilities
+
+- ``LoremGenerator``

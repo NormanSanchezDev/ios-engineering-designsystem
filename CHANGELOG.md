@@ -13,6 +13,8 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ### Added
 
+- Render HTML in `DSText`: bold, italic, links and line breaks. Links use the `link` color and nothing is underlined.
+- Group every public symbol on the DocC landing page, add a getting-started overview and a Documentation section to the README.
 - Colors `primaryContainer`, `onPrimaryContainer`, `onSecondary`, `surfaceElevated`, `textDisabled`, `link` and `separator`.
 - Status colors `info`, `onSuccess`, `onWarning`, `onError`, `onInfo` and a `Container` color for each status.
 - Contrast tests for every text pair of the palette and for control borders.
