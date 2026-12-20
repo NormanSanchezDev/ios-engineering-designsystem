@@ -4,7 +4,7 @@
 </picture>
 
 <p>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.1-0A66D8?style=flat-square" alt="Version 0.1.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-0A66D8?style=flat-square" alt="Version 0.2.0"></a>
   <img src="https://img.shields.io/badge/Swift-6.4-0A66D8?style=flat-square" alt="Swift 6.4">
   <img src="https://img.shields.io/badge/platforms-iOS_27_%7C_macOS_27-0A66D8?style=flat-square" alt="iOS 27 and macOS 27">
   <img src="https://img.shields.io/badge/SPM-compatible-0A66D8?style=flat-square" alt="Swift Package Manager">
@@ -39,7 +39,7 @@ The repository is private. Add your GitHub account in **Xcode › Settings › A
 
 1. Choose **File › Add Package Dependencies**.
 2. Enter `https://github.com/NormanSanchezDev/ios-engineering-designsystem`.
-3. Select **Up to Next Minor Version**, starting at `0.1.1`.
+3. Select **Up to Next Minor Version**, starting at `0.2.0`.
 4. Add the `ios-engineering-designsystem` library to your target.
 
 ### Package.swift
@@ -48,7 +48,7 @@ The repository is private. Add your GitHub account in **Xcode › Settings › A
 dependencies: [
     .package(
         url: "https://github.com/NormanSanchezDev/ios-engineering-designsystem.git",
-        .upToNextMinor(from: "0.1.1")
+        .upToNextMinor(from: "0.2.0")
     )
 ],
 targets: [

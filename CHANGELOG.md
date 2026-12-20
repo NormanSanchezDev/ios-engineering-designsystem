@@ -4,9 +4,13 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
 ### Added
 
 - README, changelog and license.
+- Add DSIconButton and DSCarousel components.
+- **Breaking:** Take component text as LocalizedStringResource so apps localize it.
 
 ## [0.1.1] - 2026-12-19
 
@@ -27,6 +31,7 @@ All notable changes to this package are listed here. The format follows [Keep a 
 - Theming through `DSTheme`, `DSColors` and `DSTypography`.
 - Previews, DocC documentation and a test plan.
 
-[Unreleased]: https://github.com/NormanSanchezDev/ios-engineering-designsystem/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/NormanSanchezDev/ios-engineering-designsystem/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/NormanSanchezDev/ios-engineering-designsystem/compare/0.1.1...0.2.0
 [0.1.1]: https://github.com/NormanSanchezDev/ios-engineering-designsystem/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/NormanSanchezDev/ios-engineering-designsystem/releases/tag/0.1.0
