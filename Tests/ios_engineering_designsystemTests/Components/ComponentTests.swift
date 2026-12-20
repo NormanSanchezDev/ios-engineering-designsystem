@@ -48,6 +48,17 @@ struct ComponentTests {
         #expect(surface < 1)
     }
 
+    @Test("Given carousel item sizes, when reading their share, then only sized items take a fraction")
+    func carouselFraction() {
+        let prominent = DSCarouselItemSize.prominent.fraction
+
+        let page = DSCarouselItemSize.page.fraction
+
+        #expect(DSCarouselItemSize.intrinsic.fraction == nil)
+        #expect(prominent?.span == 4 && prominent?.count == 5)
+        #expect(page?.span == page?.count)
+    }
+
     @Test("Given an avatar, when sizing it, then it is a circle")
     func avatarShape() {
         let type = DSImageType.avatar

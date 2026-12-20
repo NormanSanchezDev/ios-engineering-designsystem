@@ -18,6 +18,9 @@ public enum DSHeight: Sendable {
     /// Height of a thumbnail.
     public static let thumbnail: CGFloat = 80
 
+    /// Suggested height of a vertical carousel.
+    public static let carousel: CGFloat = 320
+
     #if os(visionOS)
     /// Smallest comfortable touch or pointer target on this platform.
     public static let minimumTarget: CGFloat = 60
