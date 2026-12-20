@@ -5,7 +5,7 @@
 //  Created by Norman Sánchez on 19/12/26.
 //
 
-import Foundation
+import SwiftUI
 
 /// The shared opacity scale.
 ///
@@ -21,6 +21,13 @@ public enum DSOpacity: Sendable {
 
     /// A layer that keeps text readable over an image.
     public static let scrim: Double = 0.9
+
+    /// The default black fade over ``DSImageBackground`` and ``DSVideoBackground``.
+    public static let mediaScrim: Double = 0.6
+
+    static let mediaScrimColor: Color = .black
+
+    static let mediaScrimContent: Color = .white
 
     /// A control while it is pressed.
     public static let pressed: Double = 0.85

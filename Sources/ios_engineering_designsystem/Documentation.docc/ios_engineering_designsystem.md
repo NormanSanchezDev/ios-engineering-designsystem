@@ -57,6 +57,15 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSIconButton``
 - ``DSIconButtonModel``
 
+### Sign-in providers
+
+- ``DSButtonProvider``
+- ``DSButtonProviderModel``
+- ``DSProvider``
+- ``DSProviderLabel``
+- ``DSProviderStyle``
+- ``DSProviderShape``
+
 ### Containers
 
 - ``DSCard``
@@ -67,6 +76,11 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSCarouselModel``
 - ``DSCarouselItemSize``
 - ``DSBackground``
+- ``DSImageBackground``
+- ``DSImageBackgroundModel``
+- ``DSVideoBackground``
+- ``DSVideoBackgroundModel``
+- ``DSScrimEdge``
 - ``DSChildrenView``
 - ``DSCommonHeader``
 - ``DSCommonHeaderModel``

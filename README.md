@@ -99,6 +99,7 @@ struct SignInView: View {
 | `DSCarousel` | Horizontal or vertical scrolling strip for any content. | `intrinsic`, `prominent`, `page` items |
 | `DSCard` | A surface for related content. Optional tap action, icons and background image. | `outlined`, `filled` |
 | `DSIconButton` | A round symbol-only action with a required VoiceOver label. | Same as `DSButton` |
+| `DSButtonProvider` | Sign in with Apple, Google, Facebook or LinkedIn, with each brand's colors, logo and phrase. Not themed and without Liquid Glass, as the brands require. | `signIn`, `signUp`, `continueWith` labels; `automatic`, `light`, `neutral`, `dark` styles; `rectangular`, `pill` shapes |
 | `DSField` | A labeled input with an error message. | `text`, `email`, `password` |
 | `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
 | `DSText` | Text with a semantic style from the theme. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |

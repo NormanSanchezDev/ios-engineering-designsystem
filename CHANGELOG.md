@@ -13,6 +13,8 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ### Added
 
+- Complete `DSImageBackground` and `DSVideoBackground`: full screen media that fills without stretching, with a black fade set by `scrimOpacity` and `scrimEdge`, and the `DSOpacity.mediaScrim` token.
+- `DSButtonProvider` to sign in with Apple, Google, Facebook and LinkedIn, following each provider's branding guidelines. It ships the official Google, Facebook and LinkedIn logos and English and Spanish phrases, and sets `defaultLocalization` to English.
 - Render HTML in `DSText`: bold, italic, links and line breaks. Links use the `link` color and nothing is underlined.
 - Group every public symbol on the DocC landing page, add a getting-started overview and a Documentation section to the README.
 - Colors `primaryContainer`, `onPrimaryContainer`, `onSecondary`, `surfaceElevated`, `textDisabled`, `link` and `separator`.

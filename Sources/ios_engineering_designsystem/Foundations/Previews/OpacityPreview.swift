@@ -35,6 +35,13 @@ internal struct OpacityPreview: View {
                         .opacity(DSOpacity.scrim)
                 }
                 .frame(height: DSSpacing.spacing80)
+            DSOpacity.mediaScrimContent
+                .frame(height: DSSpacing.spacing48)
+                .overlay {
+                    DSOpacity.mediaScrimColor
+                        .opacity(DSOpacity.mediaScrim)
+                }
+            swatch("mediaScrim", opacity: DSOpacity.mediaScrim)
             swatch("pressed", opacity: DSOpacity.pressed)
             swatch("disabled", opacity: DSOpacity.disabled)
             swatch("ambientStartLight", opacity: DSOpacity.ambientStartLight)

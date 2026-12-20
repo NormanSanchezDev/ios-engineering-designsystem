@@ -5,6 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "ios-engineering-designsystem",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v27), .macOS(.v27)
     ],
