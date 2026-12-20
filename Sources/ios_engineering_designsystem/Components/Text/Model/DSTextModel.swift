@@ -10,10 +10,10 @@ import SwiftUI
 /// Defines a structure to create a DSText ~ Text
 public struct DSTextModel {
 
-    let text: LocalizedStringKey
+    let text: LocalizedStringResource
     let textType: DSTextType
     
-    public init(text: LocalizedStringKey, textType: DSTextType) {
+    public init(text: LocalizedStringResource, textType: DSTextType) {
         self.text = text
         self.textType = textType
     }

@@ -12,7 +12,7 @@ public struct DSImageModel {
 
     let url: URL?
     let type: DSImageType
-    let accessibilityLabel: LocalizedStringKey?
+    let accessibilityLabel: LocalizedStringResource?
 
     /// Creates a remote image configuration.
     ///
@@ -23,7 +23,7 @@ public struct DSImageModel {
     public init(
         url: URL?,
         type: DSImageType = .banner,
-        accessibilityLabel: LocalizedStringKey? = nil
+        accessibilityLabel: LocalizedStringResource? = nil
     ) {
         self.url = url
         self.type = type

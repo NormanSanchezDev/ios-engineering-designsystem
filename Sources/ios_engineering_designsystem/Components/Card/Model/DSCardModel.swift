@@ -10,8 +10,8 @@ import SwiftUI
 /// Configuration of ``DSCard``.
 public struct DSCardModel {
 
-    let title: LocalizedStringKey
-    let subtitle: LocalizedStringKey?
+    let title: LocalizedStringResource
+    let subtitle: LocalizedStringResource?
     let type: DSCardType
     let leadingIcon: String?
     let trailingIcon: String?
@@ -27,8 +27,8 @@ public struct DSCardModel {
     ///   - trailingIcon: A decorative SF Symbol after the title, such as a chevron.
     ///   - background: A decorative image behind the content.
     public init(
-        title: LocalizedStringKey,
-        subtitle: LocalizedStringKey? = nil,
+        title: LocalizedStringResource,
+        subtitle: LocalizedStringResource? = nil,
         type: DSCardType = .outlined,
         leadingIcon: String? = nil,
         trailingIcon: String? = nil,
