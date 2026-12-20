@@ -9,10 +9,20 @@ import SwiftUI
 
 /// Defines the semantic typography of a design system.
 ///
-/// Every default is a system text style, so it follows Dynamic Type.
+/// ## Overview
+///
+/// Every default is a system text style, so it follows Dynamic Type. Replace only the fonts
+/// your brand needs and apply them through ``DSTheme``.
+///
+/// ```swift
+/// let typography = DSTypography(
+///     body: .system(.body, design: .rounded),
+///     heading: .system(.largeTitle, design: .rounded).bold()
+/// )
+/// ```
 public struct DSTypography: Sendable {
 
-    /// Titles of cards and sections.
+    /// Titles of cards and sections inside components.
     public let title: Font
 
     /// Running text and input content.
@@ -24,22 +34,52 @@ public struct DSTypography: Sendable {
     /// Secondary and supporting text.
     public let caption: Font
 
+    /// The font of ``DSTextType/title``.
+    public let heading: Font
+
+    /// The font of ``DSTextType/title2``.
+    public let heading2: Font
+
+    /// The font of ``DSTextType/title3``.
+    public let heading3: Font
+
+    /// The font of ``DSTextType/footnote``.
+    public let footnote: Font
+
+    /// The font of ``DSTextType/overline``.
+    public let overline: Font
+
     /// Creates a typography configuration.
     ///
     /// - Parameters:
-    ///   - title: Titles of cards and sections.
+    ///   - title: Titles of cards and sections inside components.
     ///   - body: Running text and input content.
     ///   - label: Labels of buttons and fields.
     ///   - caption: Secondary and supporting text.
+    ///   - heading: The main heading of a screen.
+    ///   - heading2: The heading of a section.
+    ///   - heading3: The heading of a subsection.
+    ///   - footnote: Notes and legal text.
+    ///   - overline: A short label above a heading.
     public init(
         title: Font = .headline,
         body: Font = .body,
         label: Font = .subheadline,
-        caption: Font = .caption
+        caption: Font = .caption,
+        heading: Font = .title.bold(),
+        heading2: Font = .title2.bold(),
+        heading3: Font = .title3.bold(),
+        footnote: Font = .footnote,
+        overline: Font = .caption2
     ) {
         self.title = title
         self.body = body
         self.label = label
         self.caption = caption
+        self.heading = heading
+        self.heading2 = heading2
+        self.heading3 = heading3
+        self.footnote = footnote
+        self.overline = overline
     }
 }

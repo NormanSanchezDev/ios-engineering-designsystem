@@ -38,6 +38,7 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSCard``
 - ``DSField``
 - ``DSImage``
+- ``DSText``
 
 ### Styles
 

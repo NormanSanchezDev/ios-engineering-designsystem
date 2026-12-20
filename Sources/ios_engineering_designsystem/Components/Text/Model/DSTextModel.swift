@@ -7,12 +7,17 @@
 
 import SwiftUI
 
-/// Defines a structure to create a DSText ~ Text
+/// Configuration of ``DSText``.
 public struct DSTextModel {
 
     let text: LocalizedStringResource
     let textType: DSTextType
-    
+
+    /// Creates a text configuration.
+    ///
+    /// - Parameters:
+    ///   - text: The string shown, localized in the bundle it belongs to.
+    ///   - textType: The semantic style.
     public init(text: LocalizedStringResource, textType: DSTextType) {
         self.text = text
         self.textType = textType

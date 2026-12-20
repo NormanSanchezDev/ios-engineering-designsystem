@@ -101,7 +101,7 @@ struct SignInView: View {
 | `DSIconButton` | A round symbol-only action with a required VoiceOver label. | Same as `DSButton` |
 | `DSField` | A labeled input with an error message. | `text`, `email`, `password` |
 | `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
-| `DSText` | Themed text. | |
+| `DSText` | Text with a semantic style from the theme. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |
 
 `DSButtonStyle` applies the button look to a native `Button`.
 
@@ -194,7 +194,6 @@ Branches and versioning are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 - The API may change before 1.0.
 - Opacity, animation and shape values are internal.
 - watchOS and visionOS are not supported yet. watchOS does not build because of the `LoremIpsum-Swift` dependency.
-- `DSText` does not apply its text type.
 - Liquid Glass, motion and VoiceOver have not been reviewed on a device.
 
 ## License
