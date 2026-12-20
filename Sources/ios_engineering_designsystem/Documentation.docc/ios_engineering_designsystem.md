@@ -4,6 +4,15 @@ Reusable SwiftUI components with semantic tokens and an injectable theme.
 
 ## Overview
 
+Import the module and use a component. Every component takes a model that describes it, so
+`DSText` takes a ``DSTextModel`` and `DSButton` takes a ``DSButtonModel``.
+
+```swift
+import ios_engineering_designsystem
+
+DSText(model: DSTextModel(text: "Monthly report", textType: .title))
+```
+
 Components read colors and typography from ``DSTheme``. Apply a custom theme to a view
 hierarchy with the `dsTheme(_:)` modifier.
 
@@ -11,6 +20,9 @@ hierarchy with the `dsTheme(_:)` modifier.
 ContentView()
     .dsTheme(DSTheme(typography: DSTypography(title: .title2)))
 ```
+
+Sheets and dialogs are shown with the `showDSSheet` and `showDSDialog` view modifiers, listed under
+the extensions of `SwiftUI.View` at the bottom of this module.
 
 ## Localization
 
@@ -30,28 +42,86 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 
 ## Topics
 
-### Components
+### Text
+
+- ``DSText``
+- ``DSTextModel``
+- ``DSTextType``
+
+### Buttons
 
 - ``DSButton``
-- ``DSCarousel``
-- ``DSIconButton``
-- ``DSCard``
-- ``DSField``
-- ``DSImage``
-- ``DSText``
-
-### Styles
-
+- ``DSButtonModel``
+- ``DSButtonType``
 - ``DSButtonStyle``
+- ``DSIconButton``
+- ``DSIconButtonModel``
+
+### Sign-in providers
+
+- ``DSButtonProvider``
+- ``DSButtonProviderModel``
+- ``DSProvider``
+- ``DSProviderLabel``
+- ``DSProviderStyle``
+- ``DSProviderShape``
+
+### Containers
+
+- ``DSCard``
+- ``DSCardModel``
+- ``DSCardType``
+- ``DSCardBackground``
+- ``DSCarousel``
+- ``DSCarouselModel``
+- ``DSCarouselItemSize``
+- ``DSBackground``
+- ``DSImageBackground``
+- ``DSImageBackgroundModel``
+- ``DSVideoBackground``
+- ``DSVideoBackgroundModel``
+- ``DSScrimEdge``
+- ``DSChildrenView``
+- ``DSCommonHeader``
+- ``DSCommonHeaderModel``
+
+### Input and media
+
+- ``DSField``
+- ``DSFieldModel``
+- ``DSFieldType``
+- ``DSImage``
+- ``DSImageModel``
+- ``DSImageType``
+- ``DSLottie``
+- ``DSLottieModel``
+- ``DSLottieSource``
+- ``DSVideo``
+- ``DSVideoModel``
+
+### Sheets and dialogs
+
+- ``DSSheetModel``
+- ``DSDialogModel``
 
 ### Foundations
 
 - ``DSSpacing``
 - ``DSRadius``
 - ``DSHeight``
+- ``DSWidth``
+- ``DSOpacity``
+- ``DSAnimation``
+- ``DSShapes``
+- ``DSFontSize``
 
 ### Theme
 
 - ``DSTheme``
 - ``DSColors``
 - ``DSTypography``
+- ``DSFont``
+
+### Utilities
+
+- ``LoremGenerator``

@@ -4,6 +4,24 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- Rebuild the default palette around the brand color `#7D2AE8`, with violet-tinted neutrals and a lighter `primary` in Dark.
+- Darken the default `error`, `warning` and `success` colors so they reach 4.5:1 over their containers.
+- Dialogs use `surfaceElevated` and cards and dialogs draw their edge with `separator`.
+- Destructive buttons draw their label with `onError`.
+
+### Added
+
+- Complete `DSImageBackground` and `DSVideoBackground`: full screen media that fills without stretching, with a black fade set by `scrimOpacity` and `scrimEdge`, and the `DSOpacity.mediaScrim` token.
+- `DSButtonProvider` to sign in with Apple, Google, Facebook and LinkedIn, following each provider's branding guidelines. It ships the official Google, Facebook and LinkedIn logos and English and Spanish phrases, and sets `defaultLocalization` to English.
+- Render HTML in `DSText`: bold, italic, links and line breaks. Links use the `link` color and nothing is underlined.
+- Group every public symbol on the DocC landing page, add a getting-started overview and a Documentation section to the README.
+- Colors `primaryContainer`, `onPrimaryContainer`, `onSecondary`, `surfaceElevated`, `textDisabled`, `link` and `separator`.
+- Status colors `info`, `onSuccess`, `onWarning`, `onError`, `onInfo` and a `Container` color for each status.
+- Contrast tests for every text pair of the palette and for control borders.
+- **Breaking:** `DSColors.init` requires the new colors.
+
 ## [0.2.1] - 2026-12-20
 
 ### Fixed

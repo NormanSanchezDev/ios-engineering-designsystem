@@ -8,20 +8,20 @@
 import SwiftUI
 
 /// Configuration of ``DSButton``.
+/// Creates a button configuration.
+///
+/// - Parameters:
+///   - title: The action the button performs.
+///   - type: The semantic variant.
+///   - systemImage: A decorative SF Symbol shown before the title.
+///   - isLoading: Whether the action is in progress.
 public struct DSButtonModel {
-
     let title: LocalizedStringResource
     let type: DSButtonType
     let systemImage: String?
     let isLoading: Bool
 
     /// Creates a button configuration.
-    ///
-    /// - Parameters:
-    ///   - title: The action the button performs.
-    ///   - type: The semantic variant.
-    ///   - systemImage: A decorative SF Symbol shown before the title.
-    ///   - isLoading: Whether the action is in progress.
     public init(
         title: LocalizedStringResource,
         type: DSButtonType = .primary,

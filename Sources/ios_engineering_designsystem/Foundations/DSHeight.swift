@@ -10,8 +10,6 @@ import Foundation
 /// The shared size scale.
 public enum DSHeight: Sendable {
 
-    static let height80: Int = 80
-
     /// Height of an avatar.
     public static let avatar: CGFloat = 48
 
