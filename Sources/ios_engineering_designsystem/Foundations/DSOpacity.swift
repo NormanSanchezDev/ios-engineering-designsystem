@@ -8,27 +8,47 @@
 import Foundation
 
 /// The shared opacity scale.
+///
+/// ## Overview
+///
+/// Use these values so your views dim the same way the components do.
+///
+/// ```swift
+/// content
+///     .opacity(isEnabled ? 1 : DSOpacity.disabled)
+/// ```
 public enum DSOpacity: Sendable {
 
-    static let scrim: Double = 0.9
+    /// A layer that keeps text readable over an image.
+    public static let scrim: Double = 0.9
 
-    static let pressed: Double = 0.85
+    /// A control while it is pressed.
+    public static let pressed: Double = 0.85
 
-    static let disabled: Double = 0.6
+    /// A control that cannot be used.
+    public static let disabled: Double = 0.6
 
-    static let ambientStartLight: Double = 0.05
+    /// The first gradient color of ``DSBackground`` in Light.
+    public static let ambientStartLight: Double = 0.05
 
-    static let ambientStartDark: Double = 0.07
+    /// The first gradient color of ``DSBackground`` in Dark.
+    public static let ambientStartDark: Double = 0.07
 
-    static let ambientEndLight: Double = 0.08
+    /// The last gradient color of ``DSBackground`` in Light.
+    public static let ambientEndLight: Double = 0.08
 
-    static let ambientEndDark: Double = 0.32
+    /// The last gradient color of ``DSBackground`` in Dark.
+    public static let ambientEndDark: Double = 0.32
 
-    static let primaryGlowLight: Double = 0.10
+    /// The primary glow of ``DSBackground`` in Light.
+    public static let primaryGlowLight: Double = 0.10
 
-    static let primaryGlowDark: Double = 0.18
+    /// The primary glow of ``DSBackground`` in Dark.
+    public static let primaryGlowDark: Double = 0.18
 
-    static let accentGlowLight: Double = 0.06
+    /// The accent glow of ``DSBackground`` in Light.
+    public static let accentGlowLight: Double = 0.06
 
-    static let accentGlowDark: Double = 0.10
+    /// The accent glow of ``DSBackground`` in Dark.
+    public static let accentGlowDark: Double = 0.10
 }

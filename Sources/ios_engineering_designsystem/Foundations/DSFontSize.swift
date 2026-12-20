@@ -8,23 +8,42 @@
 import Foundation
 
 /// The base point sizes of custom fonts, named after the text style they scale with.
+///
+/// ## Overview
+///
+/// Use these sizes when you build a single style of your own, so it matches the rest.
+///
+/// ```swift
+/// let typography = DSTypography(
+///     body: .custom("Inter-Regular", size: DSFontSize.body, relativeTo: .body)
+/// )
+/// ```
 public enum DSFontSize: Sendable {
 
-    static let title: CGFloat = 28
+    /// The size of the `title` text style.
+    public static let title: CGFloat = 28
 
-    static let title2: CGFloat = 22
+    /// The size of the `title2` text style.
+    public static let title2: CGFloat = 22
 
-    static let title3: CGFloat = 20
+    /// The size of the `title3` text style.
+    public static let title3: CGFloat = 20
 
-    static let headline: CGFloat = 17
+    /// The size of the `headline` text style.
+    public static let headline: CGFloat = 17
 
-    static let body: CGFloat = 17
+    /// The size of the `body` text style.
+    public static let body: CGFloat = 17
 
-    static let subheadline: CGFloat = 15
+    /// The size of the `subheadline` text style.
+    public static let subheadline: CGFloat = 15
 
-    static let footnote: CGFloat = 13
+    /// The size of the `footnote` text style.
+    public static let footnote: CGFloat = 13
 
-    static let caption: CGFloat = 12
+    /// The size of the `caption` text style.
+    public static let caption: CGFloat = 12
 
-    static let caption2: CGFloat = 11
+    /// The size of the `caption2` text style.
+    public static let caption2: CGFloat = 11
 }

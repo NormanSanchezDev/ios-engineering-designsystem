@@ -32,9 +32,14 @@ import SwiftUI
 /// that is not registered falls back to the system font without an error.
 public struct DSFont: Sendable {
 
-    let regular: String?
-    let semibold: String?
-    let bold: String?
+    /// The face of running text, or `nil` for the system font.
+    public let regular: String?
+
+    /// The face of titles, or `nil` for the system font.
+    public let semibold: String?
+
+    /// The face of headings, or `nil` for the system font.
+    public let bold: String?
 
     /// The system font.
     public static let system = DSFont()
