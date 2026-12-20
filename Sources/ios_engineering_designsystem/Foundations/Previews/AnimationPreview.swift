@@ -27,6 +27,11 @@ internal struct AnimationPreview: View {
                 animation: DSAnimation.standard,
                 scale: DSAnimation.pressedSurfaceScale
             )
+            sample(
+                "ambient, scale \(DSAnimation.pressedScale)",
+                animation: DSAnimation.ambient,
+                scale: DSAnimation.pressedScale
+            )
             Toggle("Play", isOn: $isActive)
         }
     }

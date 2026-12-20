@@ -7,40 +7,69 @@
 
 import SwiftUI
 
-/// Subtle animated ambient background built from ``DSTheme`` color tokens.
+/// An animated ambient background, built from theme color tokens, behind your content.
 ///
 /// ## Overview
 ///
-/// Place `DSBackground` behind screen content in a `ZStack` or inside `.background`.
-/// It layers ``DSColors/gradientStart`` and ``DSColors/gradientEnd`` over
-/// ``DSColors/background`` with two slow-moving radial glows tinted by
-/// ``DSColors/primary`` and ``DSColors/accent``.
+/// Use `DSBackground` as the root of a screen. It layers ``DSColors/gradientStart`` and
+/// ``DSColors/gradientEnd`` over ``DSColors/background`` with two slow radial glows tinted
+/// by ``DSColors/primary`` and ``DSColors/accent``. The background extends under the safe
+/// areas; the content respects them.
 ///
-/// Animations pause automatically when Reduce Motion is enabled.
+/// ```swift
+/// DSBackground {
+///     DSText(model: DSTextModel(text: "Welcome", textType: .title))
+/// }
+/// ```
+///
+/// ## Accessibility
+///
+/// The background is decorative and hidden from VoiceOver. The glows stay still when
+/// Reduce Motion is enabled.
+///
+/// ## Platforms
+///
+/// Behaves the same on iOS and macOS.
 public struct DSBackground<Content: View>: View {
+
+    private let content: Content
+
+    /// Creates an animated background behind the content.
+    ///
+    /// - Parameter content: The views displayed over the background.
+    public init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    public var body: some View {
+        content
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                DSAmbientBackdrop()
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+    }
+}
+
+private struct DSAmbientBackdrop: View {
+
     @Environment(\.dsTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var isAnimating = false
-    let content: Content
 
-    /// Creates the default animated design system background.
-    public init(@ViewBuilder content: @escaping () -> Content) {
-        self.content = content()
-    }
-
-    public var body: some View {
-        let colors = theme.colors
-
+    var body: some View {
         ZStack {
-            colors.background
+            theme.colors.background
 
             LinearGradient(
                 colors: [
-                    colors.gradientStart.opacity(gradientStartOpacity),
+                    theme.colors.gradientStart.opacity(gradientStartOpacity),
                     .clear,
-                    colors.gradientEnd.opacity(gradientEndOpacity)
+                    theme.colors.gradientEnd.opacity(gradientEndOpacity)
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -49,59 +78,39 @@ public struct DSBackground<Content: View>: View {
             GeometryReader { proxy in
                 let size = max(proxy.size.width, proxy.size.height)
 
-                Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [
-                                colors.primary.opacity(primaryGlowOpacity),
-                                .clear
-                            ],
-                            center: .center,
-                            startRadius: 0,
-                            endRadius: size * 0.57
-                        )
-                    )
-                    .frame(width: size * 1.15, height: size * 1.15)
-                    .scaleEffect(isAnimating ? 1.08 : 0.94)
-                    .offset(
-                        x: isAnimating ? size * 0.14 : -size * 0.10,
-                        y: isAnimating ? -size * 0.08 : size * 0.08
-                    )
-                    .position(
-                        x: proxy.size.width * 0.18,
-                        y: proxy.size.height * 0.16
-                    )
+                glow(
+                    color: theme.colors.primary.opacity(primaryGlowOpacity),
+                    diameter: size * 1.15,
+                    radius: size * 0.57
+                )
+                .scaleEffect(isAnimating ? 1.08 : 0.94)
+                .offset(
+                    x: isAnimating ? size * 0.14 : -size * 0.10,
+                    y: isAnimating ? -size * 0.08 : size * 0.08
+                )
+                .position(
+                    x: proxy.size.width * 0.18,
+                    y: proxy.size.height * 0.16
+                )
 
-                Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [
-                                colors.accent.opacity(accentGlowOpacity),
-                                .clear
-                            ],
-                            center: .center,
-                            startRadius: 0,
-                            endRadius: size * 0.47
-                        )
-                    )
-                    .frame(width: size * 0.95, height: size * 0.95)
-                    .scaleEffect(isAnimating ? 0.94 : 1.08)
-                    .offset(
-                        x: isAnimating ? -size * 0.12 : size * 0.10,
-                        y: isAnimating ? size * 0.10 : -size * 0.08
-                    )
-                    .position(
-                        x: proxy.size.width * 0.84,
-                        y: proxy.size.height * 0.82
-                    )
+                glow(
+                    color: theme.colors.accent.opacity(accentGlowOpacity),
+                    diameter: size * 0.95,
+                    radius: size * 0.47
+                )
+                .scaleEffect(isAnimating ? 0.94 : 1.08)
+                .offset(
+                    x: isAnimating ? -size * 0.12 : size * 0.10,
+                    y: isAnimating ? size * 0.10 : -size * 0.08
+                )
+                .position(
+                    x: proxy.size.width * 0.84,
+                    y: proxy.size.height * 0.82
+                )
             }
-            content
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .ignoresSafeArea()
-        .allowsHitTesting(false)
         .onAppear {
-            setAnimation(true)
+            setAnimation(!reduceMotion)
         }
         .onDisappear {
             setAnimation(false)
@@ -111,76 +120,92 @@ public struct DSBackground<Content: View>: View {
         }
     }
 
-    // MARK: - Animation
+    private var gradientStartOpacity: Double {
+        colorScheme == .dark ? DSOpacity.ambientStartDark : DSOpacity.ambientStartLight
+    }
+
+    private var gradientEndOpacity: Double {
+        colorScheme == .dark ? DSOpacity.ambientEndDark : DSOpacity.ambientEndLight
+    }
+
+    private var primaryGlowOpacity: Double {
+        colorScheme == .dark ? DSOpacity.primaryGlowDark : DSOpacity.primaryGlowLight
+    }
+
+    private var accentGlowOpacity: Double {
+        colorScheme == .dark ? DSOpacity.accentGlowDark : DSOpacity.accentGlowLight
+    }
+
+    private func glow(
+        color: Color,
+        diameter: CGFloat,
+        radius: CGFloat
+    ) -> some View {
+        Circle()
+            .fill(
+                RadialGradient(
+                    colors: [
+                        color,
+                        .clear
+                    ],
+                    center: .center,
+                    startRadius: 0,
+                    endRadius: radius
+                )
+            )
+            .frame(width: diameter, height: diameter)
+    }
+
     private func setAnimation(_ active: Bool) {
         if active {
-            guard !reduceMotion, !isAnimating else { return }
-            withAnimation(.easeInOut(duration: 14).repeatForever(autoreverses: true)) {
+            guard !isAnimating else { return }
+
+            withAnimation(DSAnimation.ambient) {
                 isAnimating = true
             }
         } else {
             var transaction = Transaction()
             transaction.disablesAnimations = true
+
             withTransaction(transaction) {
                 isAnimating = false
             }
         }
     }
-
-    // MARK: - Adaptive Opacities
-    private var gradientStartOpacity: Double {
-        colorScheme == .dark ? 0.07 : 0.05
-    }
-
-    private var gradientEndOpacity: Double {
-        colorScheme == .dark ? 0.32 : 0.08
-    }
-
-    private var primaryGlowOpacity: Double {
-        colorScheme == .dark ? 0.18 : 0.10
-    }
-
-    private var accentGlowOpacity: Double {
-        colorScheme == .dark ? 0.10 : 0.06
-    }
 }
 
 #if DEBUG
 
-#Preview("Background · Light") {
-    let title = LoremGenerator().generate(numberOfWords: 12)
-    let body = LoremGenerator().generate(numberOfWords: 100)
-    
-    DSBackground() {
-        VStack(alignment: .leading) {
-            DSText(
-                model: .init(
-                    text: LocalizedStringResource(
-                        stringLiteral: title
-                    ),
-                    textType: .title
-                )
-            )
-            .padding(.bottom, DSSpacing.spacing16)
-            DSText(model:
-                    .init(
-                        text: LocalizedStringResource(
-                            stringLiteral: body
-                        ),
-                        textType: .body)
-            )
+private struct DSBackgroundPreviewContent: View {
+
+    @State private var taps = 0
+
+    var body: some View {
+        DSBackground {
+            VStack(alignment: .leading, spacing: DSSpacing.spacing16) {
+                DSText(model: DSTextModel(text: "Content over the background", textType: .title))
+
+                Button("Taps: \(taps)") {
+                    taps += 1
+                }
+            }
+            .padding(DSSpacing.spacing16)
         }
-        .padding(.horizontal, DSSpacing.spacing16)
+        .frame(height: DSHeight.carousel)
     }
-    .dsTheme(DSTheme())
-    .preferredColorScheme(.light)
 }
 
-#Preview("Background · Dark") {
-    DSBackground() {
-        
+#Preview("Background · Interactive") {
+    DSPreviewCanvas {
+        DSBackgroundPreviewContent()
     }
-    .dsTheme(DSTheme())
+}
+
+#Preview("Background · Dark · Accessibility size") {
+    DSPreviewCanvas {
+        DSBackgroundPreviewContent()
+    }
+    .dynamicTypeSize(.accessibility3)
     .preferredColorScheme(.dark)
 }
 

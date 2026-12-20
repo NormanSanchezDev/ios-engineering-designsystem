@@ -14,6 +14,9 @@ public enum DSAnimation: Sendable {
 
     static let standard: Animation = .easeInOut(duration: 0.25)
 
+    static let ambient: Animation = .easeInOut(duration: 14)
+        .repeatForever(autoreverses: true)
+
     static let pressedScale: CGFloat = 0.94
 
     static let pressedSurfaceScale: CGFloat = 0.98

@@ -39,6 +39,10 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSField``
 - ``DSImage``
 - ``DSText``
+- ``DSBackground``
+- ``DSCommonHeader``
+- ``DSCommonHeaderModel``
+- ``DSChildrenView``
 
 ### Styles
 
@@ -49,6 +53,7 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSSpacing``
 - ``DSRadius``
 - ``DSHeight``
+- ``DSWidth``
 
 ### Theme
 

@@ -37,6 +37,14 @@ internal struct OpacityPreview: View {
                 .frame(height: DSSpacing.spacing80)
             swatch("pressed", opacity: DSOpacity.pressed)
             swatch("disabled", opacity: DSOpacity.disabled)
+            swatch("ambientStartLight", opacity: DSOpacity.ambientStartLight)
+            swatch("ambientStartDark", opacity: DSOpacity.ambientStartDark)
+            swatch("ambientEndLight", opacity: DSOpacity.ambientEndLight)
+            swatch("ambientEndDark", opacity: DSOpacity.ambientEndDark)
+            swatch("primaryGlowLight", opacity: DSOpacity.primaryGlowLight)
+            swatch("primaryGlowDark", opacity: DSOpacity.primaryGlowDark)
+            swatch("accentGlowLight", opacity: DSOpacity.accentGlowLight)
+            swatch("accentGlowDark", opacity: DSOpacity.accentGlowDark)
         }
     }
 }
