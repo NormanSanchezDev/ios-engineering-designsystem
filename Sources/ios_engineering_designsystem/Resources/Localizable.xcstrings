@@ -1,59 +1,117 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "Continue with Apple" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar con Apple" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con Apple"
+          }
+        }
       }
     },
     "Continue with Facebook" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar con Facebook" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con Facebook"
+          }
+        }
       }
     },
     "Continue with Google" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar con Google" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con Google"
+          }
+        }
       }
     },
     "Continue with LinkedIn" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar con LinkedIn" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con LinkedIn"
+          }
+        }
       }
     },
     "Login with Facebook" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar sesión con Facebook" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sesión con Facebook"
+          }
+        }
       }
     },
     "Sign in with Apple" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar sesión con Apple" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sesión con Apple"
+          }
+        }
       }
     },
     "Sign in with Google" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar sesión con Google" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sesión con Google"
+          }
+        }
       }
     },
     "Sign in with LinkedIn" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar sesión con LinkedIn" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sesión con LinkedIn"
+          }
+        }
       }
     },
     "Sign up with Apple" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Registrarse con Apple" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrarse con Apple"
+          }
+        }
       }
     },
     "Sign up with Google" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Registrarse con Google" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrarse con Google"
+          }
+        }
       }
     },
     "Sign up with LinkedIn" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Registrarse con LinkedIn" } }
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrarse con LinkedIn"
+          }
+        }
       }
     }
   },

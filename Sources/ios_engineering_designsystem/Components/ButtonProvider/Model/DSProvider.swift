@@ -8,7 +8,7 @@
 import Foundation
 
 /// An identity provider a person can sign in with.
-public enum DSProvider: Sendable {
+public enum DSProvider: Sendable, Identifiable, CaseIterable {
 
     /// Sign in with Apple.
     case apple
@@ -21,4 +21,6 @@ public enum DSProvider: Sendable {
 
     /// Sign In with LinkedIn.
     case linkedin
+    
+    public var id: Self { self }
 }

@@ -4,11 +4,11 @@
 </picture>
 
 <p>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.1-0A66D8?style=flat-square" alt="Version 0.2.1"></a>
-  <img src="https://img.shields.io/badge/Swift-6.4-0A66D8?style=flat-square" alt="Swift 6.4">
-  <img src="https://img.shields.io/badge/platforms-iOS_27_%7C_macOS_27-0A66D8?style=flat-square" alt="iOS 27 and macOS 27">
-  <img src="https://img.shields.io/badge/SPM-compatible-0A66D8?style=flat-square" alt="Swift Package Manager">
-  <a href="LICENCE"><img src="https://img.shields.io/badge/license-MIT-0A66D8?style=flat-square" alt="MIT license"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.1-7D2AE8?style=flat-square" alt="Version 0.2.1"></a>
+  <img src="https://img.shields.io/badge/Swift-6.4-7D2AE8?style=flat-square" alt="Swift 6.4">
+  <img src="https://img.shields.io/badge/platforms-iOS_27_%7C_macOS_27-7D2AE8?style=flat-square" alt="iOS 27 and macOS 27">
+  <img src="https://img.shields.io/badge/SPM-compatible-7D2AE8?style=flat-square" alt="Swift Package Manager">
+  <a href="LICENCE"><img src="https://img.shields.io/badge/license-MIT-7D2AE8?style=flat-square" alt="MIT license"></a>
 </p>
 
 A SwiftUI Design System distributed as a Swift package. Components read their colors and typography from a theme, so each app keeps its own identity while sharing layout, behavior and accessibility.
@@ -18,6 +18,7 @@ A SwiftUI Design System distributed as a Swift package. Components read their co
 - [Usage](#usage)
 - [Components](#components)
 - [Localization](#localization)
+- [Documentation](#documentation)
 - [Theming](#theming)
 - [Tokens](#tokens)
 - [Development](#development)
@@ -102,7 +103,10 @@ struct SignInView: View {
 | `DSButtonProvider` | Sign in with Apple, Google, Facebook or LinkedIn, with each brand's colors, logo and phrase. Not themed and without Liquid Glass, as the brands require. | `signIn`, `signUp`, `continueWith` labels; `automatic`, `light`, `neutral`, `dark` styles; `rectangular`, `pill` shapes |
 | `DSField` | A labeled input with an error message. | `text`, `email`, `password` |
 | `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
-| `DSText` | Text with a semantic style from the theme. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |
+| `DSText` | Text with a semantic style from the theme. Renders `<b>`, `<i>`, `<a href>` and `<br>` too, with links in the theme link color and never underlined. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |
+| `DSBackground` | A screen background with a gradient and slow glows from the theme. | |
+| `DSImageBackground` | A full screen remote image with an adjustable black fade for legible content. | `scrimOpacity`, `scrimEdge` (`top`, `bottom`, `all`) |
+| `DSVideoBackground` | A full screen muted looping video with the same adjustable black fade. | `scrimOpacity`, `scrimEdge`, `loops` |
 | `DSLottie` | A Lottie animation from a bundle or URL. Respects Reduce Motion. | |
 | `DSVideo` | A video player with system controls, autoplay, loop and mute. | |
 | `showDSSheet` | A sheet with title, close button and scrollable content. | |
@@ -112,7 +116,7 @@ struct SignInView: View {
 
 ## Localization
 
-Every text a component receives is a `LocalizedStringResource`, which carries the bundle it belongs to. The package ships no strings of its own: translations live in your app.
+Every text a component receives is a `LocalizedStringResource`, which carries the bundle it belongs to. Translations of your texts live in your app. The only strings the package ships are the phrases of `DSButtonProvider`, in English and Spanish.
 
 A literal is looked up in the main bundle, so your app's `Localizable` works with no extra code:
 
@@ -229,7 +233,7 @@ Use these for layout, so your screens line up with the components.
 | `DSRadius` | `radius12` |
 | `DSHeight` | `avatar`, `thumbnail`, `carousel`, `minimumTarget` |
 | `DSWidth` | `popover`, `dialog`, `sheet` |
-| `DSOpacity` | `scrim`, `pressed`, `disabled`, and the `ambient` and `Glow` values of `DSBackground` |
+| `DSOpacity` | `scrim`, `mediaScrim`, `pressed`, `disabled`, and the `ambient` and `Glow` values of `DSBackground` |
 | `DSAnimation` | `press`, `standard`, `ambient`, `pressedScale`, `pressedSurfaceScale` |
 | `DSShapes` | `borderWidth`, `squareRatio`, `bannerRatio` |
 | `DSFontSize` | `title`, `title2`, `title3`, `headline`, `body`, `subheadline`, `footnote`, `caption`, `caption2` |
