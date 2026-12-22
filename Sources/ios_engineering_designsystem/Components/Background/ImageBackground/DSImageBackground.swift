@@ -7,25 +7,25 @@
 
 import SwiftUI
 
-/// A full screen remote image with an adjustable black fade, to put content on top.
+/// A full screen remote image with an adjustable black fade, behind your content.
 ///
 /// ## Overview
 ///
-/// Use `DSImageBackground` behind a screen. The image fills the space and is cropped, never
-/// stretched. A black fade keeps the content above it legible: choose how dark it gets with
-/// `scrimOpacity` and where it is strongest with `scrimEdge`.
+/// Use `DSImageBackground` as the root of a screen and place the screen inside it: no extra
+/// stack is needed. The image extends under the safe areas and the content respects them. The
+/// image is cropped, never stretched. A black fade keeps the content legible: choose how dark
+/// it gets with `scrimOpacity` and where it is strongest with `scrimEdge`. The content is white
+/// unless it sets its own `foregroundStyle`.
 ///
 /// ```swift
-/// ZStack {
-///     DSImageBackground(
-///         model: DSImageBackgroundModel(
-///             url: heroURL,
-///             scrimOpacity: 0.7,
-///             scrimEdge: .bottom
-///         )
+/// DSImageBackground(
+///     model: DSImageBackgroundModel(
+///         url: heroURL,
+///         scrimOpacity: 0.7,
+///         scrimEdge: .bottom
 ///     )
+/// ) {
 ///     DSText(model: DSTextModel(text: "Welcome", textType: .title))
-///         .foregroundStyle(.white)
 /// }
 /// ```
 ///
@@ -38,7 +38,7 @@ import SwiftUI
 /// ## Platforms
 ///
 /// Available on iOS and macOS. Loading follows `AsyncImage`, so it has no configurable cache.
-public struct DSImageBackground: View {
+public struct DSImageBackground<Content: View>: View {
 
     @Environment(\.dsTheme) private var theme
 
@@ -46,14 +46,32 @@ public struct DSImageBackground: View {
 
     private let model: DSImageBackgroundModel
 
-    /// Creates an image background.
+    private let content: Content
+
+    /// Creates an image background behind the content.
     ///
-    /// - Parameter model: The image, the fade and the accessibility label.
-    public init(model: DSImageBackgroundModel) {
+    /// - Parameters:
+    ///   - model: The image, the fade and the accessibility label.
+    ///   - content: The views displayed over the image.
+    public init(
+        model: DSImageBackgroundModel,
+        @ViewBuilder content: () -> Content
+    ) {
         self.model = model
+        self.content = content()
     }
 
     public var body: some View {
+        content
+            .foregroundStyle(DSOpacity.mediaScrimContent)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                backdrop
+                    .ignoresSafeArea()
+            }
+    }
+
+    private var backdrop: some View {
         theme.colors.surfaceVariant
             .overlay {
                 remoteImage
@@ -65,7 +83,6 @@ public struct DSImageBackground: View {
                 )
             }
             .clipped()
-            .ignoresSafeArea()
             .accessibilityElement()
             .accessibilityLabel(model.accessibilityLabel.map { Text($0) } ?? Text(verbatim: ""))
             .accessibilityAddTraits(.isImage)
@@ -87,6 +104,18 @@ public struct DSImageBackground: View {
     }
 }
 
+extension DSImageBackground where Content == EmptyView {
+
+    /// Creates an image background with nothing over it.
+    ///
+    /// - Parameter model: The image, the fade and the accessibility label.
+    public init(model: DSImageBackgroundModel) {
+        self.init(model: model) {
+            EmptyView()
+        }
+    }
+}
+
 #if DEBUG
 
 private struct DSImageBackgroundPreviewContent: View {
@@ -96,15 +125,14 @@ private struct DSImageBackgroundPreviewContent: View {
     @State private var address = "https://picsum.photos/1080/1920"
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            DSImageBackground(
-                model: DSImageBackgroundModel(
-                    url: URL(string: address),
-                    scrimOpacity: opacity,
-                    scrimEdge: edge,
-                    accessibilityLabel: "Sample photo"
-                )
+        DSImageBackground(
+            model: DSImageBackgroundModel(
+                url: URL(string: address),
+                scrimOpacity: opacity,
+                scrimEdge: edge,
+                accessibilityLabel: "Sample photo"
             )
+        ) {
             VStack(alignment: .leading, spacing: DSSpacing.spacing12) {
                 DSText(model: DSTextModel(text: "Welcome back", textType: .title))
                 DSText(model: DSTextModel(text: "Text stays legible over the photo.", textType: .body))
@@ -126,8 +154,8 @@ private struct DSImageBackgroundPreviewContent: View {
                 }
                 .pickerStyle(.segmented)
             }
-            .foregroundStyle(DSOpacity.mediaScrimContent)
             .padding(DSSpacing.spacing24)
+            .frame(maxHeight: .infinity, alignment: .bottom)
         }
         .frame(height: DSHeight.carousel * 1.5)
         .clipShape(.rect(cornerRadius: DSRadius.radius12))

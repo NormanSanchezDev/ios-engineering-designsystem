@@ -24,6 +24,16 @@ import SwiftUI
 /// )
 /// ```
 ///
+/// The button hugs its title. To fill the available width with a margin, use the SwiftUI
+/// `buttonSizing(_:)` modifier. A `frame(maxWidth: .infinity)` around the button enlarges only
+/// its container, not its surface.
+///
+/// ```swift
+/// DSButton(model: DSButtonModel(title: "Continue"), action: onContinue)
+///     .buttonSizing(.flexible)
+///     .padding(DSSpacing.spacing16)
+/// ```
+///
 /// ## Accessibility
 ///
 /// VoiceOver reads the title, also while loading. The system image is decorative.
@@ -97,6 +107,11 @@ public struct DSButton: View {
         DSButton(model: DSButtonModel(title: "Floating", type: .floating)) {
             lastTapped = "Floating"
         }
+        DSButton(model: DSButtonModel(title: "Full width")) {
+            lastTapped = "Full width"
+        }
+        .buttonSizing(.flexible)
+        .padding(DSSpacing.spacing16)
         Toggle("Loading", isOn: $isLoading)
         DSButton(model: DSButtonModel(title: "Save", isLoading: isLoading)) {
             lastTapped = "Save"

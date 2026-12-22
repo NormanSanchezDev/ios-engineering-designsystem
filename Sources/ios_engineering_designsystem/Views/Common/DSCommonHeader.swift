@@ -22,9 +22,28 @@ import SwiftUI
 /// )
 /// ```
 ///
+/// The title is fixed text by default. Pass a ``DSCommonHeaderTitle/animated(texts:type:interval:)``
+/// title to rotate through several strings with a ``DSAnimatedTextType``.
+///
+/// ```swift
+/// DSCommonHeader(
+///     model: DSCommonHeaderModel(
+///         title: .animated(
+///             texts: [
+///                 "Welcome",
+///                 "Bienvenido"
+///             ],
+///             type: .flip
+///         ),
+///         subtitle: "Your account"
+///     )
+/// )
+/// ```
+///
 /// ## Accessibility
 ///
 /// VoiceOver reads both lines as headings, and both wrap at accessibility text sizes.
+/// With Reduce Motion enabled an animated title only fades.
 ///
 /// ## Platforms
 ///
@@ -42,8 +61,37 @@ public struct DSCommonHeader: View {
 
     public var body: some View {
         VStack(alignment: .leading) {
-            DSText(model: DSTextModel(text: model.title, textType: .title))
-            DSText(model: DSTextModel(text: model.subtitle, textType: .title2))
+            title
+            DSText(model: DSTextModel(
+                    text: model.subtitle,
+                    textType: .title2
+                )
+            )
+        }
+    }
+
+    @ViewBuilder
+    private var title: some View {
+        switch model.title {
+        case .text(let text):
+            DSText(model: DSTextModel(
+                    text: text,
+                    textType: .title
+                )
+            )
+        case .animated(
+            let texts,
+            let type,
+            let interval
+        ):
+            DSAnimatedText(
+                model: DSAnimatedTextModel(
+                    texts: texts,
+                    textType: .title,
+                    type: type,
+                    interval: interval
+                )
+            )
         }
     }
 }
@@ -59,6 +107,52 @@ public struct DSCommonHeader: View {
             )
         )
     }
+}
+
+#Preview("Header · Animated title") {
+    @Previewable @State var type = DSAnimatedTextType.flip
+
+    DSPreviewCanvas {
+        DSCommonHeader(
+            model: DSCommonHeaderModel(
+                title: .animated(
+                    texts: [
+                        "Welcome",
+                        "Bienvenido",
+                        "Bienvenue"
+                    ],
+                    type: type,
+                    interval: .seconds(2)
+                ),
+                subtitle: "Your account"
+            )
+        )
+        Picker("Type", selection: $type) {
+            ForEach(DSAnimatedTextType.allCases, id: \.self) { type in
+                Text(verbatim: "\(type)")
+                    .tag(type)
+            }
+        }
+    }
+}
+
+#Preview("Header · Animated · Dark · Accessibility size") {
+    DSPreviewCanvas {
+        DSCommonHeader(
+            model: DSCommonHeaderModel(
+                title: .animated(
+                    texts: [
+                        "A long welcome title",
+                        "Another long title"
+                    ],
+                    interval: .seconds(2)
+                ),
+                subtitle: "Subtitle"
+            )
+        )
+    }
+    .dynamicTypeSize(.accessibility3)
+    .preferredColorScheme(.dark)
 }
 
 #Preview("Header · Dark · Accessibility size") {

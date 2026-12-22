@@ -105,14 +105,16 @@ struct SignInView: View {
 | `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
 | `DSText` | Text with a semantic style from the theme. Renders `<b>`, `<i>`, `<a href>` and `<br>` too, with links in the theme link color and never underlined. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |
 | `DSBackground` | A screen background with a gradient and slow glows from the theme. | |
-| `DSImageBackground` | A full screen remote image with an adjustable black fade for legible content. | `scrimOpacity`, `scrimEdge` (`top`, `bottom`, `all`) |
-| `DSVideoBackground` | A full screen muted looping video with the same adjustable black fade. | `scrimOpacity`, `scrimEdge`, `loops` |
+| `DSImageBackground` | A full screen remote image behind your content, with an adjustable black fade for legibility. | `scrimOpacity`, `scrimEdge` (`top`, `bottom`, `all`) |
+| `DSVideoBackground` | A full screen muted looping video behind your content, with the same adjustable black fade. Reads a file from your bundle, a Design System video or a URL. | `source`, `scrimOpacity`, `scrimEdge`, `loops` |
 | `DSLottie` | A Lottie animation from a bundle or URL. Respects Reduce Motion. | |
 | `DSVideo` | A video player with system controls, autoplay, loop and mute. | |
 | `showDSSheet` | A sheet with title, close button and scrollable content. | |
 | `showDSDialog` | A themed modal dialog with one or two actions. | |
 
 `DSButtonStyle` applies the button look to a native `Button`.
+
+`DSButton` hugs its title. Use `.buttonSizing(.flexible)` to fill the available width, then add the margin with `.padding(DSSpacing.spacing16)`.
 
 ## Localization
 

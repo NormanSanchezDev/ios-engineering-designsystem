@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-extension View {
+public extension View {
 
     /// Places a control on the platform's interactive glass material.
     ///
@@ -25,5 +25,14 @@ extension View {
         #else
         glassEffect(.regular.tint(tint).interactive(), in: .capsule)
         #endif
+    }
+    
+    @ViewBuilder
+    func dsBackgroundCard(_ tint: Color) -> some View {
+        self
+            .padding()
+            .background {
+                RoundedRectangle(cornerRadius: DSRadius.radius12).fill(tint.opacity(0.7)).opacity(DSRadius.radius12)
+            }
     }
 }

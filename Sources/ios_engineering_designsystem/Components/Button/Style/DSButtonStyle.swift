@@ -19,6 +19,8 @@ import SwiftUI
 ///     .buttonStyle(DSButtonStyle(type: .secondary))
 /// ```
 ///
+/// The button hugs its label. Apply `buttonSizing(.flexible)` to fill the available width.
+///
 /// ## Accessibility
 ///
 /// With Reduce Motion the button does not scale and only dims while pressed.
@@ -33,6 +35,8 @@ public struct DSButtonStyle: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Environment(\.isEnabled) private var isEnabled
+
+    @Environment(\.buttonSizing) private var buttonSizing
 
     private let type: DSButtonType
     private let isIconOnly: Bool
@@ -65,6 +69,7 @@ public struct DSButtonStyle: ButtonStyle {
             .foregroundStyle(foreground)
             .tint(foreground)
             .padding(.horizontal, isIconOnly ? 0 : DSSpacing.spacing16)
+            .frame(maxWidth: maximumWidth)
             .contentShape(.capsule)
         if type == .tertiary {
             content
@@ -72,6 +77,10 @@ public struct DSButtonStyle: ButtonStyle {
             content
                 .dsGlassSurface(tint: tint)
         }
+    }
+
+    private var maximumWidth: CGFloat? {
+        buttonSizing == .flexible && !isIconOnly ? .infinity : nil
     }
 
     private var tint: Color? {

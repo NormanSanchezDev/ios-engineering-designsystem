@@ -31,6 +31,27 @@ public enum DSAnimation: Sendable {
     public static let ambient: Animation = .easeInOut(duration: 14)
         .repeatForever(autoreverses: true)
 
+    /// The change from one text to the next in ``DSAnimatedText``.
+    public static let textChange: Animation = .smooth(duration: 0.6)
+
+    /// The time a text stays on screen in ``DSAnimatedText`` before the next one replaces it.
+    public static let textInterval: Duration = .seconds(3)
+
+    /// The angle, in degrees, a text is turned to when it enters or leaves with the flip.
+    public static let flipAngle: Double = 90
+
+    /// The perspective of the flip. A larger value flattens it.
+    public static let flipPerspective: CGFloat = 0.5
+
+    /// The distance, in points, a text travels when it enters or leaves with the slide.
+    public static let slideDistance: CGFloat = 24
+
+    /// The blur radius of a text that enters or leaves with the blur.
+    public static let textBlurRadius: CGFloat = 12
+
+    /// The scale of a text that enters or leaves with the scale.
+    public static let textScale: CGFloat = 0.6
+
     /// The scale of a pressed control.
     public static let pressedScale: CGFloat = 0.94
 

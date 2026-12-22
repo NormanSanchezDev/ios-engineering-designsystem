@@ -18,7 +18,7 @@ struct DSMediaBackgroundTests {
         let url = try #require(URL(string: "https://example.com/a"))
 
         let image = DSImageBackgroundModel(url: url)
-        let video = DSVideoBackgroundModel(url: url)
+        let video = DSVideoBackgroundModel(source: .url(url))
 
         #expect(image.scrimOpacity == DSOpacity.mediaScrim)
         #expect(image.scrimEdge == .bottom)
@@ -35,7 +35,7 @@ struct DSMediaBackgroundTests {
         let url = try #require(URL(string: "https://example.com/a"))
 
         let image = DSImageBackgroundModel(url: url, scrimOpacity: value)
-        let video = DSVideoBackgroundModel(url: url, scrimOpacity: value)
+        let video = DSVideoBackgroundModel(source: .url(url), scrimOpacity: value)
 
         #expect(image.scrimOpacity == expected)
         #expect(video.scrimOpacity == expected)
@@ -46,7 +46,7 @@ struct DSMediaBackgroundTests {
         let url = try #require(URL(string: "https://example.com/a"))
 
         #expect(DSImageBackgroundModel(url: url, scrimEdge: .top).scrimEdge == .top)
-        #expect(DSVideoBackgroundModel(url: url, scrimEdge: .all).scrimEdge == .all)
+        #expect(DSVideoBackgroundModel(source: .url(url), scrimEdge: .all).scrimEdge == .all)
     }
 
     @Test(
@@ -61,6 +61,32 @@ struct DSMediaBackgroundTests {
         let ratio = try #require(DSVideoAspectRatio.ratio(of: size))
 
         #expect(abs(Double(ratio) - expected) < 0.0001)
+    }
+
+    @Test("Given each Design System video, when resolving it, then the file exists", arguments: DSVideoAsset.allCases)
+    func designSystemVideos(asset: DSVideoAsset) {
+        #expect(DSVideoSource.designSystem(asset).url != nil)
+    }
+
+    @Test("Given a file in another bundle, when resolving its name, then it is found there")
+    func bundleVideo() throws {
+        let folder = FileManager.default.temporaryDirectory
+            .appending(path: "\(UUID().uuidString).bundle")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer {
+            try? FileManager.default.removeItem(at: folder)
+        }
+        try Data().write(to: folder.appending(path: "intro.mov"))
+        let bundle = try #require(Bundle(url: folder))
+
+        let url = DSVideoSource.named("intro", bundle: bundle, fileExtension: "mov").url
+
+        #expect(url?.lastPathComponent == "intro.mov")
+    }
+
+    @Test("Given a name that is in no bundle, when resolving it, then there is no URL")
+    func missingVideo() {
+        #expect(DSVideoSource.named("missing").url == nil)
     }
 
     @Test("Given a zero height, when reading the ratio, then there is none")

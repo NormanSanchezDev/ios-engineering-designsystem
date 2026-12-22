@@ -80,10 +80,13 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSImageBackgroundModel``
 - ``DSVideoBackground``
 - ``DSVideoBackgroundModel``
+- ``DSVideoSource``
+- ``DSVideoAsset``
 - ``DSScrimEdge``
 - ``DSChildrenView``
 - ``DSCommonHeader``
 - ``DSCommonHeaderModel``
+- ``DSCommonHeaderTitle``
 
 ### Input and media
 
@@ -125,3 +128,7 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 ### Utilities
 
 - ``LoremGenerator``
+
+### Components
+
+- ``DSAnimatedText``
