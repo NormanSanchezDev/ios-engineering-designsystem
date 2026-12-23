@@ -30,7 +30,9 @@ struct DSDialog: View {
         VStack(alignment: .leading, spacing: DSSpacing.spacing16) {
             DSText(model: DSTextModel(text: model.title, textType: .title3))
 
-            DSText(model: DSTextModel(text: model.message, textType: .body))
+            if let message = model.message {
+                DSText(model: DSTextModel(text: message, textType: .body))
+            }
 
             VStack(spacing: DSSpacing.spacing8) {
                 DSButton(model: model.primaryButton, action: onPrimary)

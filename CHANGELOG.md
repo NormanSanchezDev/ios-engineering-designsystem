@@ -6,6 +6,7 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ### Changed
 
+- `DSBackground` in Dark uses one violet hue with stronger, softer glows, and adds `DSOpacity.glowFalloff`.
 - Rebuild the default palette around the brand color `#7D2AE8`, with violet-tinted neutrals and a lighter `primary` in Dark.
 - Darken the default `error`, `warning` and `success` colors so they reach 4.5:1 over their containers.
 - Dialogs use `surfaceElevated` and cards and dialogs draw their edge with `separator`.
@@ -14,6 +15,7 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ### Added
 
+- `dsAlert(_:)` and `DSAlertModel`: a themed alert with a single dismiss button.
 - `DSOpacity.darkness`: `DSVideoBackground` now darkens the whole video by default.
 - `DSVideoBackground` crossfades through several videos with `DSVideoSource.designSystemFor(_:)`, with the `DSAnimation.mediaChange` token.
 - `DSVideoAsset` adds `drinks`, `foodVideo1`, `foodVideo2`, `foodVideo3`, `mandado`, `shopping`, `toolsVideo1` and `toolsVideo2`.

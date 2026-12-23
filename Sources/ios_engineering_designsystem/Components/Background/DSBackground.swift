@@ -13,7 +13,8 @@ import SwiftUI
 ///
 /// Use `DSBackground` as the root of a screen. It layers ``DSColors/gradientStart`` and
 /// ``DSColors/gradientEnd`` over ``DSColors/background`` with two slow radial glows tinted
-/// by ``DSColors/primary`` and ``DSColors/accent``. The background extends under the safe
+/// by ``DSColors/primary`` and ``DSColors/accent``. In Dark the second glow
+/// uses ``DSColors/gradientEnd``, so both stay in the same hue and the screen does not look muddy. The background extends under the safe
 /// areas; the content respects them.
 ///
 /// ```swift
@@ -94,7 +95,7 @@ private struct DSAmbientBackdrop: View {
                 )
 
                 glow(
-                    color: theme.colors.accent.opacity(accentGlowOpacity),
+                    color: secondGlowColor.opacity(accentGlowOpacity),
                     diameter: size * 0.95,
                     radius: size * 0.47
                 )
@@ -118,6 +119,10 @@ private struct DSAmbientBackdrop: View {
         .onChange(of: reduceMotion) { _, shouldReduce in
             setAnimation(!shouldReduce)
         }
+    }
+
+    private var secondGlowColor: Color {
+        colorScheme == .dark ? theme.colors.gradientEnd : theme.colors.accent
     }
 
     private var gradientStartOpacity: Double {
@@ -146,6 +151,7 @@ private struct DSAmbientBackdrop: View {
                 RadialGradient(
                     colors: [
                         color,
+                        color.opacity(DSOpacity.glowFalloff),
                         .clear
                     ],
                     center: .center,

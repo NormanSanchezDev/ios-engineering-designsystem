@@ -111,6 +111,7 @@ struct SignInView: View {
 | `DSVideo` | A video player with system controls, autoplay, loop and mute. | |
 | `showDSSheet` | A sheet with title, close button and scrollable content. | |
 | `showDSDialog` | A themed modal dialog with one or two actions. | |
+| `dsAlert` | A themed alert with a title, an optional description and a button that closes it. | `DSAlertModel` |
 
 `DSButtonStyle` applies the button look to a native `Button`.
 

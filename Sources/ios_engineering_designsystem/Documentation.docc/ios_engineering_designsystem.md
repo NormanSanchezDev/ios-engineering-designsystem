@@ -107,6 +107,7 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 
 - ``DSSheetModel``
 - ``DSDialogModel``
+- ``DSAlertModel``
 
 ### Foundations
 

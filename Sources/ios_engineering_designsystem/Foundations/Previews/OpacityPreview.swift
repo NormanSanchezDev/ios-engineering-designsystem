@@ -53,6 +53,7 @@ internal struct OpacityPreview: View {
             swatch("primaryGlowDark", opacity: DSOpacity.primaryGlowDark)
             swatch("accentGlowLight", opacity: DSOpacity.accentGlowLight)
             swatch("accentGlowDark", opacity: DSOpacity.accentGlowDark)
+            swatch("glowFalloff", opacity: DSOpacity.glowFalloff)
         }
     }
 }

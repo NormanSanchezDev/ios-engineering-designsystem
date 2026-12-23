@@ -54,6 +54,9 @@
         }
       }
     },
+    "OK" : {
+
+    },
     "Sign in with Apple" : {
       "localizations" : {
         "es" : {

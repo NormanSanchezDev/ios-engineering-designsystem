@@ -37,4 +37,7 @@ public enum DSVideoAsset: String, CaseIterable, Sendable {
 
     /// The `tools_video_7` video.
     case toolsVideo2 = "tools_video_7"
+    
+    /// The `auth` video
+    case authVideo = "auth"
 }

@@ -68,6 +68,7 @@ public struct DSText: View {
 
     public var body: some View {
         content
+            .foregroundColor(model.color)
             .font(model.textType.font(in: theme.typography))
             .tint(theme.colors.link)
             .accessibilityAddTraits(model.textType.isHeader ? .isHeader : [])

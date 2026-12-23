@@ -45,19 +45,22 @@ public enum DSOpacity: Sendable {
     public static let ambientEndLight: Double = 0.08
 
     /// The last gradient color of ``DSBackground`` in Dark.
-    public static let ambientEndDark: Double = 0.32
+    public static let ambientEndDark: Double = 0.20
 
     /// The primary glow of ``DSBackground`` in Light.
     public static let primaryGlowLight: Double = 0.10
 
     /// The primary glow of ``DSBackground`` in Dark.
-    public static let primaryGlowDark: Double = 0.18
+    public static let primaryGlowDark: Double = 0.34
 
     /// The accent glow of ``DSBackground`` in Light.
     public static let accentGlowLight: Double = 0.06
 
-    /// The accent glow of ``DSBackground`` in Dark.
-    public static let accentGlowDark: Double = 0.10
+    /// The second glow of ``DSBackground`` in Dark.
+    public static let accentGlowDark: Double = 0.90
+
+    /// The middle of a glow of ``DSBackground``, which softens its edge.
+    public static let glowFalloff: Double = 0.4
 
     /// The default black layer over the whole video of ``DSVideoBackground``.
     public static let darkness: Double = 0.8
