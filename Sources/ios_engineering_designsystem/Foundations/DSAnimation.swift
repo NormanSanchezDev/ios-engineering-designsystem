@@ -31,6 +31,12 @@ public enum DSAnimation: Sendable {
     public static let ambient: Animation = .easeInOut(duration: 14)
         .repeatForever(autoreverses: true)
 
+    /// The crossfade from one video to the next in ``DSVideoBackground``.
+    public static let mediaChange: Animation = .easeInOut(duration: mediaChangeDuration)
+
+    /// The seconds the crossfade of ``mediaChange`` lasts.
+    public static let mediaChangeDuration: TimeInterval = 0.8
+
     /// The change from one text to the next in ``DSAnimatedText``.
     public static let textChange: Animation = .smooth(duration: 0.6)
 

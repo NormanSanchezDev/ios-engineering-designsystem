@@ -10,9 +10,13 @@ All notable changes to this package are listed here. The format follows [Keep a 
 - Darken the default `error`, `warning` and `success` colors so they reach 4.5:1 over their containers.
 - Dialogs use `surfaceElevated` and cards and dialogs draw their edge with `separator`.
 - Destructive buttons draw their label with `onError`.
+- The content of `DSImageBackground` and `DSVideoBackground` always uses the dark appearance.
 
 ### Added
 
+- `DSOpacity.darkness`: `DSVideoBackground` now darkens the whole video by default.
+- `DSVideoBackground` crossfades through several videos with `DSVideoSource.designSystemFor(_:)`, with the `DSAnimation.mediaChange` token.
+- `DSVideoAsset` adds `drinks`, `foodVideo1`, `foodVideo2`, `foodVideo3`, `mandado`, `shopping`, `toolsVideo1` and `toolsVideo2`.
 - Complete `DSImageBackground` and `DSVideoBackground`: full screen media that fills without stretching, with a black fade set by `scrimOpacity` and `scrimEdge`, and the `DSOpacity.mediaScrim` token.
 - `DSImageBackground` and `DSVideoBackground` take their content in a closure, and `DSVideoSource` reads videos from any bundle, a URL or the included `DSVideoAsset` videos.
 - `DSButtonProvider` to sign in with Apple, Google, Facebook and LinkedIn, following each provider's branding guidelines. It ships the official Google, Facebook and LinkedIn logos and English and Spanish phrases, and sets `defaultLocalization` to English.

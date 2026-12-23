@@ -33,7 +33,7 @@ import SwiftUI
 /// Behaves the same on iOS and macOS.
 public struct DSChildrenView<Content: View>: View {
 
-    private let commonHeader: DSCommonHeaderModel?
+    private let commonHeader: DSHeaderModel?
     private let content: Content
 
     /// Creates a scrolling container.
@@ -41,7 +41,7 @@ public struct DSChildrenView<Content: View>: View {
     /// - Parameters:
     ///   - commonHeader: The header displayed above the content, if any.
     ///   - content: The views of the screen.
-    public init(commonHeader: DSCommonHeaderModel? = nil, @ViewBuilder content: () -> Content) {
+    public init(commonHeader: DSHeaderModel? = nil, @ViewBuilder content: () -> Content) {
         self.commonHeader = commonHeader
         self.content = content()
     }
@@ -50,7 +50,7 @@ public struct DSChildrenView<Content: View>: View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: DSSpacing.spacing16) {
                 if let commonHeader {
-                    DSCommonHeader(model: commonHeader)
+                    DSHeaderView(model: commonHeader)
                 }
 
                 content
@@ -66,7 +66,7 @@ public struct DSChildrenView<Content: View>: View {
 #Preview("Children view · Header") {
     DSPreviewCanvas {
         DSChildrenView(
-            commonHeader: DSCommonHeaderModel(
+            commonHeader: DSHeaderModel(
                 title: "Title",
                 subtitle: "Subtitle"
             )

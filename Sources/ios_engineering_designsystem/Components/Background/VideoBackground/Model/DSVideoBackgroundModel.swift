@@ -27,8 +27,8 @@ public struct DSVideoBackgroundModel {
     public init(
         source: DSVideoSource,
         loops: Bool = true,
-        scrimOpacity: Double = DSOpacity.mediaScrim,
-        scrimEdge: DSScrimEdge = .bottom,
+        scrimOpacity: Double = DSOpacity.darkness,
+        scrimEdge: DSScrimEdge = .all,
         accessibilityLabel: LocalizedStringResource? = nil
     ) {
         self.source = source

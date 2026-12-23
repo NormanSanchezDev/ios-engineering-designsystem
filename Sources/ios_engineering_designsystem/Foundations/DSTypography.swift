@@ -22,6 +22,12 @@ import SwiftUI
 /// ```
 public struct DSTypography: Sendable {
 
+    /// The font of ``DSTextType/displayLarge``.
+    public let displayLarge: Font
+
+    /// The font of ``DSTextType/displaySmall``.
+    public let displaySmall: Font
+
     /// Titles of cards and sections inside components.
     public let title: Font
 
@@ -61,6 +67,8 @@ public struct DSTypography: Sendable {
     ///   - heading3: The heading of a subsection.
     ///   - footnote: Notes and legal text.
     ///   - overline: A short label above a heading.
+    ///   - displayLarge: The title of a landing screen.
+    ///   - displaySmall: The subtitle of a landing screen.
     public init(
         title: Font = .headline,
         body: Font = .body,
@@ -70,8 +78,12 @@ public struct DSTypography: Sendable {
         heading2: Font = .title2.bold(),
         heading3: Font = .title3.bold(),
         footnote: Font = .footnote,
-        overline: Font = .caption2
+        overline: Font = .caption2,
+        displayLarge: Font = .largeTitle.bold(),
+        displaySmall: Font = .title.bold()
     ) {
+        self.displayLarge = displayLarge
+        self.displaySmall = displaySmall
         self.title = title
         self.body = body
         self.label = label
@@ -144,6 +156,16 @@ public struct DSTypography: Sendable {
                 regular,
                 size: DSFontSize.caption2,
                 relativeTo: .caption2
+            ),
+            displayLarge: .custom(
+                bold,
+                size: DSFontSize.displayLarge,
+                relativeTo: .largeTitle
+            ),
+            displaySmall: .custom(
+                bold,
+                size: DSFontSize.displaySmall,
+                relativeTo: .largeTitle
             )
         )
     }

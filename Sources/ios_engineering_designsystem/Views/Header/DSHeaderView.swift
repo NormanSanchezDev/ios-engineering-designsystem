@@ -40,6 +40,11 @@ import SwiftUI
 /// )
 /// ```
 ///
+/// ## Types
+///
+/// ``DSHeaderType/primary``, the default, draws the display styles of a landing screen.
+/// ``DSHeaderType/secondary`` draws a screen heading with a headline subtitle.
+///
 /// ## Accessibility
 ///
 /// VoiceOver reads both lines as headings, and both wrap at accessibility text sizes.
@@ -48,26 +53,50 @@ import SwiftUI
 /// ## Platforms
 ///
 /// Behaves the same on iOS and macOS.
-public struct DSCommonHeader: View {
+public struct DSHeaderView: View {
 
-    private let model: DSCommonHeaderModel
+    private let model: DSHeaderModel
 
     /// Creates a header.
     ///
     /// - Parameter model: The title and subtitle.
-    public init(model: DSCommonHeaderModel) {
+    public init(model: DSHeaderModel) {
         self.model = model
     }
 
     public var body: some View {
         VStack(alignment: .leading) {
             title
-            DSText(model: DSTextModel(
-                    text: model.subtitle,
-                    textType: .title2
-                )
-            )
+                .foregroundColor(model.titleColor)
+            subtitle
+                .foregroundColor(model.subtitleColor)
         }
+    }
+
+    private var titleType: DSTextType {
+        switch model.type {
+        case .primary:
+            .displayLarge
+        case .secondary:
+            .title
+        }
+    }
+
+    private var subtitleType: DSTextType {
+        switch model.type {
+        case .primary:
+            .displaySmall
+        case .secondary:
+            .headline
+        }
+    }
+
+    private var subtitle: some View {
+        DSText(model: DSTextModel(
+                text: model.subtitle,
+                textType: subtitleType
+            )
+        )
     }
 
     @ViewBuilder
@@ -76,7 +105,7 @@ public struct DSCommonHeader: View {
         case .text(let text):
             DSText(model: DSTextModel(
                     text: text,
-                    textType: .title
+                    textType: titleType
                 )
             )
         case .animated(
@@ -87,7 +116,7 @@ public struct DSCommonHeader: View {
             DSAnimatedText(
                 model: DSAnimatedTextModel(
                     texts: texts,
-                    textType: .title,
+                    textType: titleType,
                     type: type,
                     interval: interval
                 )
@@ -100,8 +129,8 @@ public struct DSCommonHeader: View {
 
 #Preview("Header") {
     DSPreviewCanvas {
-        DSCommonHeader(
-            model: DSCommonHeaderModel(
+        DSHeaderView(
+            model: DSHeaderModel(
                 title: "Title",
                 subtitle: "A longer subtitle that wraps onto more than one line"
             )
@@ -113,8 +142,8 @@ public struct DSCommonHeader: View {
     @Previewable @State var type = DSAnimatedTextType.flip
 
     DSPreviewCanvas {
-        DSCommonHeader(
-            model: DSCommonHeaderModel(
+        DSHeaderView(
+            model: DSHeaderModel(
                 title: .animated(
                     texts: [
                         "Welcome",
@@ -138,8 +167,8 @@ public struct DSCommonHeader: View {
 
 #Preview("Header · Animated · Dark · Accessibility size") {
     DSPreviewCanvas {
-        DSCommonHeader(
-            model: DSCommonHeaderModel(
+        DSHeaderView(
+            model: DSHeaderModel(
                 title: .animated(
                     texts: [
                         "A long welcome title",
@@ -157,8 +186,8 @@ public struct DSCommonHeader: View {
 
 #Preview("Header · Dark · Accessibility size") {
     DSPreviewCanvas {
-        DSCommonHeader(
-            model: DSCommonHeaderModel(
+        DSHeaderView(
+            model: DSHeaderModel(
                 title: "Title",
                 subtitle: "Subtitle"
             )

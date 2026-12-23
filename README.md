@@ -106,7 +106,7 @@ struct SignInView: View {
 | `DSText` | Text with a semantic style from the theme. Renders `<b>`, `<i>`, `<a href>` and `<br>` too, with links in the theme link color and never underlined. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |
 | `DSBackground` | A screen background with a gradient and slow glows from the theme. | |
 | `DSImageBackground` | A full screen remote image behind your content, with an adjustable black fade for legibility. | `scrimOpacity`, `scrimEdge` (`top`, `bottom`, `all`) |
-| `DSVideoBackground` | A full screen muted looping video behind your content, with the same adjustable black fade. Reads a file from your bundle, a Design System video or a URL. | `source`, `scrimOpacity`, `scrimEdge`, `loops` |
+| `DSVideoBackground` | A full screen muted looping video behind your content, darkened by an adjustable black layer. Reads a file from your bundle, a Design System video or a URL, or crossfades through several Design System videos. | `source`, `scrimOpacity`, `scrimEdge`, `loops` |
 | `DSLottie` | A Lottie animation from a bundle or URL. Respects Reduce Motion. | |
 | `DSVideo` | A video player with system controls, autoplay, loop and mute. | |
 | `showDSSheet` | A sheet with title, close button and scrollable content. | |
@@ -235,7 +235,7 @@ Use these for layout, so your screens line up with the components.
 | `DSRadius` | `radius12` |
 | `DSHeight` | `avatar`, `thumbnail`, `carousel`, `minimumTarget` |
 | `DSWidth` | `popover`, `dialog`, `sheet` |
-| `DSOpacity` | `scrim`, `mediaScrim`, `pressed`, `disabled`, and the `ambient` and `Glow` values of `DSBackground` |
+| `DSOpacity` | `scrim`, `mediaScrim`, `darkness`, `pressed`, `disabled`, and the `ambient` and `Glow` values of `DSBackground` |
 | `DSAnimation` | `press`, `standard`, `ambient`, `pressedScale`, `pressedSurfaceScale` |
 | `DSShapes` | `borderWidth`, `squareRatio`, `bannerRatio` |
 | `DSFontSize` | `title`, `title2`, `title3`, `headline`, `body`, `subheadline`, `footnote`, `caption`, `caption2` |

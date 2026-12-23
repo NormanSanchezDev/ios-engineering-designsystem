@@ -22,7 +22,7 @@ public enum DSOpacity: Sendable {
     /// A layer that keeps text readable over an image.
     public static let scrim: Double = 0.9
 
-    /// The default black fade over ``DSImageBackground`` and ``DSVideoBackground``.
+    /// The default black fade over ``DSImageBackground``.
     public static let mediaScrim: Double = 0.6
 
     static let mediaScrimColor: Color = .black
@@ -58,4 +58,7 @@ public enum DSOpacity: Sendable {
 
     /// The accent glow of ``DSBackground`` in Dark.
     public static let accentGlowDark: Double = 0.10
+
+    /// The default black layer over the whole video of ``DSVideoBackground``.
+    public static let darkness: Double = 0.8
 }

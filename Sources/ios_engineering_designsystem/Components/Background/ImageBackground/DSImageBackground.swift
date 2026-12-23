@@ -16,6 +16,7 @@ import SwiftUI
 /// image is cropped, never stretched. A black fade keeps the content legible: choose how dark
 /// it gets with `scrimOpacity` and where it is strongest with `scrimEdge`. The content is white
 /// unless it sets its own `foregroundStyle`.
+/// The content always uses the dark appearance, so it looks the same in Light and Dark.
 ///
 /// ```swift
 /// DSImageBackground(
@@ -64,6 +65,7 @@ public struct DSImageBackground<Content: View>: View {
     public var body: some View {
         content
             .foregroundStyle(DSOpacity.mediaScrimContent)
+            .environment(\.colorScheme, .dark)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
                 backdrop

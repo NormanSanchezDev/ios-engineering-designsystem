@@ -20,6 +20,18 @@ import Foundation
 /// ```
 public enum DSFontSize: Sendable {
 
+    /// The size of the large display style, which scales with `largeTitle`.
+    public static let displayLarge: CGFloat = 40
+
+    /// The size of the small display style, which scales with `largeTitle`.
+    ///
+    /// Smaller on iOS, so a subtitle stays clearly below its title on a phone.
+    #if os(iOS)
+    public static let displaySmall: CGFloat = 28
+    #else
+    public static let displaySmall: CGFloat = 36
+    #endif
+
     /// The size of the `title` text style.
     public static let title: CGFloat = 28
 

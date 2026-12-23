@@ -87,6 +87,7 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSCommonHeader``
 - ``DSCommonHeaderModel``
 - ``DSCommonHeaderTitle``
+- ``DSHeaderType``
 
 ### Input and media
 

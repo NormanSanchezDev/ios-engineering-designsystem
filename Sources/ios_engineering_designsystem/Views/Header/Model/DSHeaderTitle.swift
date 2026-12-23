@@ -8,7 +8,7 @@
 import Foundation
 
 /// The title of a ``DSCommonHeader``.
-public enum DSCommonHeaderTitle {
+public enum DSHeaderTitle {
 
     /// A fixed title.
     case text(LocalizedStringResource)

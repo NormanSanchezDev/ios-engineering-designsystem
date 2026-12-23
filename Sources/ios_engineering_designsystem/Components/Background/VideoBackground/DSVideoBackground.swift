@@ -5,7 +5,7 @@
 //  Created by Norman Sánchez on 20/12/26.
 //
 
-import AVKit
+import AVFoundation
 import SwiftUI
 
 /// A full screen muted video with an adjustable black fade, behind your content.
@@ -18,6 +18,7 @@ import SwiftUI
 /// default. A black fade keeps the content legible: choose how dark it gets with `scrimOpacity`
 /// and where it is strongest with `scrimEdge`. The content is white unless it sets its own
 /// `foregroundStyle`.
+/// The content always uses the dark appearance, so it looks the same in Light and Dark.
 ///
 /// ```swift
 /// DSVideoBackground(
@@ -31,6 +32,20 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// ## Several videos
+///
+/// Pass ``DSVideoSource/designSystemFor(_:)`` to show videos one after another. Each one fades in
+/// over the previous one shortly before it ends. With `loops` the first video follows the last
+/// one; without it the last video stays on screen.
+///
+/// ```swift
+/// DSVideoBackground(
+///     model: DSVideoBackgroundModel(
+///         source: .designSystemFor([.foodVideo1, .drinks, .mandado])
+///     )
+/// )
+/// ```
+///
 /// The video comes from a ``DSVideoSource``: a file in your bundle, one of the
 /// ``DSVideoAsset`` videos of the Design System or a URL. A file that does not exist leaves
 /// the content over an empty background.
@@ -40,7 +55,7 @@ import SwiftUI
 /// ## Accessibility
 ///
 /// The video is decorative unless you pass a label. With Reduce Motion enabled it does not play
-/// and shows its first frame. Text over the video must still reach 4.5:1 contrast: raise
+/// and shows the first frame of the first video. Text over the video must still reach 4.5:1 contrast: raise
 /// `scrimOpacity` for bright footage.
 ///
 /// ## Platforms
@@ -50,9 +65,7 @@ public struct DSVideoBackground<Content: View>: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var playback: DSVideoPlayback?
-
-    @State private var aspectRatio = DSShapes.bannerRatio
+    @State private var clips: [DSVideoClip] = []
 
     private let model: DSVideoBackgroundModel
 
@@ -74,25 +87,46 @@ public struct DSVideoBackground<Content: View>: View {
     public var body: some View {
         content
             .foregroundStyle(DSOpacity.mediaScrimContent)
+            .environment(\.colorScheme, .dark)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
                 backdrop
                     .ignoresSafeArea()
             }
             .task(id: model.source) {
-                await start()
+                start()
+            }
+            .onChange(of: reduceMotion) { _, shouldReduce in
+                for clip in clips {
+                    if shouldReduce {
+                        clip.playback.player.pause()
+                    } else {
+                        clip.playback.player.play()
+                    }
+                }
             }
             .onDisappear {
-                playback?.player.pause()
+                for clip in clips {
+                    clip.playback.player.pause()
+                }
             }
     }
 
     private var backdrop: some View {
         Color.clear
             .overlay {
-                VideoPlayer(player: playback?.player)
-                    .aspectRatio(aspectRatio, contentMode: .fill)
-                    .allowsHitTesting(false)
+                ZStack {
+                    ForEach(clips) { clip in
+                        DSVideoClipView(
+                            playback: clip.playback,
+                            onShown: { removeClips(before: clip) },
+                            onEnding: playlist.index(after: clip.index).map { next -> @MainActor () -> Void in
+                                { show(next) }
+                            }
+                        )
+                    }
+                }
+                .allowsHitTesting(false)
             }
             .overlay {
                 DSBackgroundScrim(
@@ -107,27 +141,56 @@ public struct DSVideoBackground<Content: View>: View {
             .accessibilityHidden(model.accessibilityLabel == nil)
     }
 
-    private func start() async {
-        guard let url = model.source.url else {
-            playback = nil
+    private var playlist: DSVideoPlaylist {
+        DSVideoPlaylist(
+            urls: model.source.urls,
+            loops: model.loops
+        )
+    }
+
+    private func start() {
+        clips = []
+        show(0)
+    }
+
+    private func show(_ index: Int) {
+        let urls = playlist.urls
+        guard urls.indices.contains(index) else {
             return
         }
-        let newPlayback = DSVideoPlayback(
+        let playback = DSVideoPlayback(
             model: DSVideoModel(
-                url: url,
+                url: urls[index],
                 accessibilityLabel: "",
-                loops: model.loops,
+                loops: model.loops && urls.count == 1,
                 isMuted: true
             )
         )
-        if let ratio = await DSVideoAspectRatio.ratio(of: url) {
-            aspectRatio = ratio
-        }
-        playback = newPlayback
+        clips.append(
+            DSVideoClip(
+                id: (clips.last?.id ?? 0) + 1,
+                index: index,
+                playback: playback
+            )
+        )
         if !reduceMotion {
-            newPlayback.player.play()
+            playback.player.play()
         }
     }
+
+    private func removeClips(before clip: DSVideoClip) {
+        for old in clips where old.id < clip.id {
+            old.playback.player.pause()
+        }
+        clips.removeAll { $0.id < clip.id }
+    }
+}
+
+private struct DSVideoClip: Identifiable {
+
+    let id: Int
+    let index: Int
+    let playback: DSVideoPlayback
 }
 
 extension DSVideoBackground where Content == EmptyView {
@@ -146,8 +209,8 @@ extension DSVideoBackground where Content == EmptyView {
 
 private struct DSVideoBackgroundPreviewContent: View {
 
-    @State private var opacity = DSOpacity.mediaScrim
-    @State private var edge = DSScrimEdge.bottom
+    @State private var opacity = DSOpacity.darkness
+    @State private var edge = DSScrimEdge.all
     @State private var source = DSVideoSource.designSystem(.deliverySad)
 
     private let address = "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"
@@ -176,6 +239,14 @@ private struct DSVideoBackgroundPreviewContent: View {
                 Picker("Source", selection: $source) {
                     Text(verbatim: "Design System")
                         .tag(DSVideoSource.designSystem(.deliverySad))
+                    Text(verbatim: "Playlist")
+                        .tag(
+                            DSVideoSource.designSystemFor([
+                                .foodVideo1,
+                                .drinks,
+                                .mandado
+                            ])
+                        )
                     if let url = URL(string: address) {
                         Text(verbatim: "Remote")
                             .tag(DSVideoSource.url(url))
