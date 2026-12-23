@@ -59,9 +59,6 @@ public enum DSOpacity: Sendable {
     /// The second glow of ``DSBackground`` in Dark.
     public static let accentGlowDark: Double = 0.90
 
-    /// The middle of a glow of ``DSBackground``, which softens its edge.
-    public static let glowFalloff: Double = 0.4
-
     /// The default black layer over the whole video of ``DSVideoBackground``.
     public static let darkness: Double = 0.8
 }

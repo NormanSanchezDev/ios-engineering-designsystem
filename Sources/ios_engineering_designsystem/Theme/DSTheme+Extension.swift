@@ -9,7 +9,7 @@ import SwiftUI
 
 public extension DSColors {
 
-    /// The default asset-backed colors, built around the brand color `#7D2AE8`.
+    /// The default asset-backed colors, built around the forest, sand and amber brand colors.
     static let standard = DSColors(
         primary: Color("primary", bundle: .module),
         onPrimary: Color("on-primary", bundle: .module),
@@ -42,6 +42,31 @@ public extension DSColors {
         errorContainer: Color("error-container", bundle: .module),
         info: Color("info", bundle: .module),
         onInfo: Color("on-info", bundle: .module),
-        infoContainer: Color("info-container", bundle: .module)
+        infoContainer: Color("info-container", bundle: .module),
+        primaryPressed: Color("primary-pressed", bundle: .module),
+        secondaryContainer: Color("secondary-container", bundle: .module),
+        onSecondaryContainer: Color("on-secondary-container", bundle: .module),
+        onAccent: Color("on-accent", bundle: .module),
+        accentPressed: Color("accent-pressed", bundle: .module),
+        accentContainer: Color("accent-container", bundle: .module),
+        onAccentContainer: Color("on-accent-container", bundle: .module),
+        backgroundGrouped: Color("background-grouped", bundle: .module),
+        surfaceTertiary: Color("surface-tertiary", bundle: .module),
+        textPlaceholder: Color("text-placeholder", bundle: .module),
+        textInverse: Color("text-inverse", bundle: .module),
+        iconPrimary: Color("icon-primary", bundle: .module),
+        iconSecondary: Color("icon-secondary", bundle: .module),
+        iconTertiary: Color("icon-tertiary", bundle: .module),
+        iconSelected: Color("icon-selected", bundle: .module),
+        iconDisabled: Color("icon-disabled", bundle: .module),
+        borderSubtle: Color("border-subtle", bundle: .module),
+        borderFocused: Color("border-focused", bundle: .module),
+        disabled: Color("disabled", bundle: .module),
+        onDisabled: Color("on-disabled", bundle: .module),
+        selection: Color("selection", bundle: .module),
+        overlay: Color("overlay", bundle: .module),
+        shadow: Color("shadow", bundle: .module),
+        skeleton: Color("skeleton", bundle: .module),
+        skeletonHighlight: Color("skeleton-highlight", bundle: .module)
     )
 }

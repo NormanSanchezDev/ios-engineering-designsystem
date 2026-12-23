@@ -11,6 +11,8 @@ struct DSDialogModifier: ViewModifier {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    @Environment(\.dsTheme) private var theme
+
     @Binding var isShowing: Bool
 
     let model: DSDialogModel
@@ -25,7 +27,7 @@ struct DSDialogModifier: ViewModifier {
                 ZStack {
                     if isShowing {
                         Rectangle()
-                            .fill(.ultraThinMaterial)
+                            .fill(theme.colors.overlay)
                             .ignoresSafeArea()
                             .transition(.opacity)
 

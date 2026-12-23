@@ -39,6 +39,8 @@ public struct DSField: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    @FocusState private var isFocused: Bool
+
     @Binding private var text: String
 
     private let model: DSFieldModel
@@ -60,6 +62,7 @@ public struct DSField: View {
                 .foregroundStyle(theme.colors.textSecondary)
                 .accessibilityHidden(true)
             input
+                .focused($isFocused)
                 .textFieldStyle(.plain)
                 .autocorrectionDisabled(model.type.disablesAutocorrection)
                 .font(theme.typography.body)
@@ -129,7 +132,10 @@ public struct DSField: View {
     }
 
     private var borderColor: Color {
-        model.errorMessage == nil ? theme.colors.border : theme.colors.error
+        if model.errorMessage != nil {
+            return theme.colors.error
+        }
+        return isFocused ? theme.colors.borderFocused : theme.colors.border
     }
 }
 

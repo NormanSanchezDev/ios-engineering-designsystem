@@ -6,8 +6,9 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ### Changed
 
-- `DSBackground` in Dark uses one violet hue with stronger, softer glows, and adds `DSOpacity.glowFalloff`.
-- Rebuild the default palette around the brand color `#7D2AE8`, with violet-tinted neutrals and a lighter `primary` in Dark.
+- New default palette in Light and Dark: forest, sand and amber. `DSColors` adds roles for pressed, container, icon, border, state and skeleton colors, all optional in its initializer.
+- `DSField` highlights its edge when focused and dialogs dim the screen with `overlay`.
+- `DSBackground` is flat, with a faint dot grid: no gradients and no animation.
 - Darken the default `error`, `warning` and `success` colors so they reach 4.5:1 over their containers.
 - Dialogs use `surfaceElevated` and cards and dialogs draw their edge with `separator`.
 - Destructive buttons draw their label with `onError`.

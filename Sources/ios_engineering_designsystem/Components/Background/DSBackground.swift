@@ -7,15 +7,13 @@
 
 import SwiftUI
 
-/// An animated ambient background, built from theme color tokens, behind your content.
+/// A flat, minimal background with a faint dot grid behind your content.
 ///
 /// ## Overview
 ///
-/// Use `DSBackground` as the root of a screen. It layers ``DSColors/gradientStart`` and
-/// ``DSColors/gradientEnd`` over ``DSColors/background`` with two slow radial glows tinted
-/// by ``DSColors/primary`` and ``DSColors/accent``. In Dark the second glow
-/// uses ``DSColors/gradientEnd``, so both stay in the same hue and the screen does not look muddy. The background extends under the safe
-/// areas; the content respects them.
+/// Use `DSBackground` as the root of a screen. It draws a grid of ``DSColors/separator`` dots
+/// over ``DSColors/background``, with no gradients and no movement. The background extends
+/// under the safe areas; the content respects them.
 ///
 /// ```swift
 /// DSBackground {
@@ -25,8 +23,7 @@ import SwiftUI
 ///
 /// ## Accessibility
 ///
-/// The background is decorative and hidden from VoiceOver. The glows stay still when
-/// Reduce Motion is enabled.
+/// The background is decorative and hidden from VoiceOver.
 ///
 /// ## Platforms
 ///
@@ -35,7 +32,7 @@ public struct DSBackground<Content: View>: View {
 
     private let content: Content
 
-    /// Creates an animated background behind the content.
+    /// Creates a background behind the content.
     ///
     /// - Parameter content: The views displayed over the background.
     public init(@ViewBuilder content: () -> Content) {
@@ -46,7 +43,7 @@ public struct DSBackground<Content: View>: View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
-                DSAmbientBackdrop()
+                DSDotGridBackdrop()
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
@@ -54,129 +51,47 @@ public struct DSBackground<Content: View>: View {
     }
 }
 
-private struct DSAmbientBackdrop: View {
+private struct DSDotGridBackdrop: View {
 
     @Environment(\.dsTheme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    @State private var isAnimating = false
 
     var body: some View {
-        ZStack {
-            theme.colors.background
+        theme.colors.background
+            .overlay {
+                Canvas { context, size in
+                    context.fill(
+                        dots(in: size),
+                        with: .color(theme.colors.separator)
+                    )
+                }
+            }
+    }
 
-            LinearGradient(
-                colors: [
-                    theme.colors.gradientStart.opacity(gradientStartOpacity),
-                    .clear,
-                    theme.colors.gradientEnd.opacity(gradientEndOpacity)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-
-            GeometryReader { proxy in
-                let size = max(proxy.size.width, proxy.size.height)
-
-                glow(
-                    color: theme.colors.primary.opacity(primaryGlowOpacity),
-                    diameter: size * 1.15,
-                    radius: size * 0.57
-                )
-                .scaleEffect(isAnimating ? 1.08 : 0.94)
-                .offset(
-                    x: isAnimating ? size * 0.14 : -size * 0.10,
-                    y: isAnimating ? -size * 0.08 : size * 0.08
-                )
-                .position(
-                    x: proxy.size.width * 0.18,
-                    y: proxy.size.height * 0.16
-                )
-
-                glow(
-                    color: secondGlowColor.opacity(accentGlowOpacity),
-                    diameter: size * 0.95,
-                    radius: size * 0.47
-                )
-                .scaleEffect(isAnimating ? 0.94 : 1.08)
-                .offset(
-                    x: isAnimating ? -size * 0.12 : size * 0.10,
-                    y: isAnimating ? size * 0.10 : -size * 0.08
-                )
-                .position(
-                    x: proxy.size.width * 0.84,
-                    y: proxy.size.height * 0.82
+    private func dots(in size: CGSize) -> Path {
+        let spacing = DSSpacing.spacing24
+        let diameter = DSShapes.borderWidth * 2
+        var path = Path()
+        for x in stride(
+            from: spacing / 2,
+            to: size.width,
+            by: spacing
+        ) {
+            for y in stride(
+                from: spacing / 2,
+                to: size.height,
+                by: spacing
+            ) {
+                path.addEllipse(
+                    in: CGRect(
+                        x: x,
+                        y: y,
+                        width: diameter,
+                        height: diameter
+                    )
                 )
             }
         }
-        .onAppear {
-            setAnimation(!reduceMotion)
-        }
-        .onDisappear {
-            setAnimation(false)
-        }
-        .onChange(of: reduceMotion) { _, shouldReduce in
-            setAnimation(!shouldReduce)
-        }
-    }
-
-    private var secondGlowColor: Color {
-        colorScheme == .dark ? theme.colors.gradientEnd : theme.colors.accent
-    }
-
-    private var gradientStartOpacity: Double {
-        colorScheme == .dark ? DSOpacity.ambientStartDark : DSOpacity.ambientStartLight
-    }
-
-    private var gradientEndOpacity: Double {
-        colorScheme == .dark ? DSOpacity.ambientEndDark : DSOpacity.ambientEndLight
-    }
-
-    private var primaryGlowOpacity: Double {
-        colorScheme == .dark ? DSOpacity.primaryGlowDark : DSOpacity.primaryGlowLight
-    }
-
-    private var accentGlowOpacity: Double {
-        colorScheme == .dark ? DSOpacity.accentGlowDark : DSOpacity.accentGlowLight
-    }
-
-    private func glow(
-        color: Color,
-        diameter: CGFloat,
-        radius: CGFloat
-    ) -> some View {
-        Circle()
-            .fill(
-                RadialGradient(
-                    colors: [
-                        color,
-                        color.opacity(DSOpacity.glowFalloff),
-                        .clear
-                    ],
-                    center: .center,
-                    startRadius: 0,
-                    endRadius: radius
-                )
-            )
-            .frame(width: diameter, height: diameter)
-    }
-
-    private func setAnimation(_ active: Bool) {
-        if active {
-            guard !isAnimating else { return }
-
-            withAnimation(DSAnimation.ambient) {
-                isAnimating = true
-            }
-        } else {
-            var transaction = Transaction()
-            transaction.disablesAnimations = true
-
-            withTransaction(transaction) {
-                isAnimating = false
-            }
-        }
+        return path
     }
 }
 

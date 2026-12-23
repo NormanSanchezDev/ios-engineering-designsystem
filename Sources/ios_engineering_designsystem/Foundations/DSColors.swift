@@ -27,6 +27,9 @@ import SwiftUI
 /// | ``onPrimary`` | ``primary`` |
 /// | ``onPrimaryContainer`` | ``primaryContainer`` |
 /// | ``onSecondary`` | ``secondary`` |
+/// | ``onSecondaryContainer`` | ``secondaryContainer`` |
+/// | ``onAccent`` | ``accent`` |
+/// | ``onAccentContainer`` | ``accentContainer`` |
 /// | ``onSuccess``, ``onWarning``, ``onError``, ``onInfo`` | Their status color |
 /// | ``success``, ``warning``, ``error``, ``info`` | Their `Container` color, or ``surface`` |
 /// | ``textPrimary``, ``textSecondary``, ``textTertiary`` | ``background``, ``surface``, ``surfaceVariant``, ``surfaceElevated`` |
@@ -59,7 +62,7 @@ public struct DSColors: Sendable {
     /// Content placed on ``secondary``.
     public let onSecondary: Color
 
-    /// Emphasis outside of actions.
+    /// Emphasis outside of actions, as a fill. Draw ``onAccent`` over it.
     public let accent: Color
 
     // MARK: - Background & Surface
@@ -149,6 +152,83 @@ public struct DSColors: Sendable {
     /// Fill of an information banner or badge.
     public let infoContainer: Color
 
+    // MARK: - Extended roles
+
+    /// A solid primary fill while pressed.
+    public let primaryPressed: Color
+
+    /// Tinted fill for less prominent highlighted elements.
+    public let secondaryContainer: Color
+
+    /// Content placed on ``secondaryContainer``.
+    public let onSecondaryContainer: Color
+
+    /// Content placed on ``accent``.
+    public let onAccent: Color
+
+    /// A solid accent fill while pressed.
+    public let accentPressed: Color
+
+    /// Tinted fill for emphasized elements.
+    public let accentContainer: Color
+
+    /// Content placed on ``accentContainer``.
+    public let onAccentContainer: Color
+
+    /// Background of a screen with grouped content.
+    public let backgroundGrouped: Color
+
+    /// The strongest surface fill, nested inside other surfaces.
+    public let surfaceTertiary: Color
+
+    /// Hint text of an empty input.
+    public let textPlaceholder: Color
+
+    /// Text on a fill of the opposite scheme.
+    public let textInverse: Color
+
+    /// Main icons.
+    public let iconPrimary: Color
+
+    /// Supporting icons.
+    public let iconSecondary: Color
+
+    /// Least prominent icons.
+    public let iconTertiary: Color
+
+    /// Icons of a selected element.
+    public let iconSelected: Color
+
+    /// Icons of disabled controls.
+    public let iconDisabled: Color
+
+    /// Decorative edges that need less presence than ``border``.
+    public let borderSubtle: Color
+
+    /// Edge of the focused control.
+    public let borderFocused: Color
+
+    /// Fill of a disabled control.
+    public let disabled: Color
+
+    /// Content placed on ``disabled``.
+    public let onDisabled: Color
+
+    /// Fill of a selected row or item.
+    public let selection: Color
+
+    /// The veil behind modal content.
+    public let overlay: Color
+
+    /// The color of elevation shadows.
+    public let shadow: Color
+
+    /// Placeholder of content that is loading.
+    public let skeleton: Color
+
+    /// The moving highlight of ``skeleton``.
+    public let skeletonHighlight: Color
+
     /// Creates a palette. Every parameter fills the property of the same name.
     ///
     /// - Parameters:
@@ -184,6 +264,31 @@ public struct DSColors: Sendable {
     ///   - info: Neutral information.
     ///   - onInfo: Content placed on `info`.
     ///   - infoContainer: Fill of an information banner or badge.
+    ///   - primaryPressed: A solid primary fill while pressed. `nil` derives it.
+    ///   - secondaryContainer: Tinted fill for less prominent highlighted elements. `nil` derives it.
+    ///   - onSecondaryContainer: Content placed on `secondaryContainer`. `nil` derives it.
+    ///   - onAccent: Content placed on `accent`. `nil` derives it.
+    ///   - accentPressed: A solid accent fill while pressed. `nil` derives it.
+    ///   - accentContainer: Tinted fill for emphasized elements. `nil` derives it.
+    ///   - onAccentContainer: Content placed on `accentContainer`. `nil` derives it.
+    ///   - backgroundGrouped: Background of a screen with grouped content. `nil` derives it.
+    ///   - surfaceTertiary: The strongest surface fill, nested inside other surfaces. `nil` derives it.
+    ///   - textPlaceholder: Hint text of an empty input. `nil` derives it.
+    ///   - textInverse: Text on a fill of the opposite scheme. `nil` derives it.
+    ///   - iconPrimary: Main icons. `nil` derives it.
+    ///   - iconSecondary: Supporting icons. `nil` derives it.
+    ///   - iconTertiary: Least prominent icons. `nil` derives it.
+    ///   - iconSelected: Icons of a selected element. `nil` derives it.
+    ///   - iconDisabled: Icons of disabled controls. `nil` derives it.
+    ///   - borderSubtle: Decorative edges that need less presence than `border`. `nil` derives it.
+    ///   - borderFocused: Edge of the focused control. `nil` derives it.
+    ///   - disabled: Fill of a disabled control. `nil` derives it.
+    ///   - onDisabled: Content placed on `disabled`. `nil` derives it.
+    ///   - selection: Fill of a selected row or item. `nil` derives it.
+    ///   - overlay: The veil behind modal content. `nil` derives it.
+    ///   - shadow: The color of elevation shadows. `nil` derives it.
+    ///   - skeleton: Placeholder of content that is loading. `nil` derives it.
+    ///   - skeletonHighlight: The moving highlight of `skeleton`. `nil` derives it.
     public init(
         primary: Color,
         onPrimary: Color,
@@ -216,7 +321,32 @@ public struct DSColors: Sendable {
         errorContainer: Color,
         info: Color,
         onInfo: Color,
-        infoContainer: Color
+        infoContainer: Color,
+        primaryPressed: Color? = nil,
+        secondaryContainer: Color? = nil,
+        onSecondaryContainer: Color? = nil,
+        onAccent: Color? = nil,
+        accentPressed: Color? = nil,
+        accentContainer: Color? = nil,
+        onAccentContainer: Color? = nil,
+        backgroundGrouped: Color? = nil,
+        surfaceTertiary: Color? = nil,
+        textPlaceholder: Color? = nil,
+        textInverse: Color? = nil,
+        iconPrimary: Color? = nil,
+        iconSecondary: Color? = nil,
+        iconTertiary: Color? = nil,
+        iconSelected: Color? = nil,
+        iconDisabled: Color? = nil,
+        borderSubtle: Color? = nil,
+        borderFocused: Color? = nil,
+        disabled: Color? = nil,
+        onDisabled: Color? = nil,
+        selection: Color? = nil,
+        overlay: Color? = nil,
+        shadow: Color? = nil,
+        skeleton: Color? = nil,
+        skeletonHighlight: Color? = nil
     ) {
         self.primary = primary
         self.onPrimary = onPrimary
@@ -250,6 +380,31 @@ public struct DSColors: Sendable {
         self.info = info
         self.onInfo = onInfo
         self.infoContainer = infoContainer
+        self.primaryPressed = primaryPressed ?? primary
+        self.secondaryContainer = secondaryContainer ?? primaryContainer
+        self.onSecondaryContainer = onSecondaryContainer ?? onPrimaryContainer
+        self.onAccent = onAccent ?? onPrimary
+        self.accentPressed = accentPressed ?? accent
+        self.accentContainer = accentContainer ?? primaryContainer
+        self.onAccentContainer = onAccentContainer ?? onPrimaryContainer
+        self.backgroundGrouped = backgroundGrouped ?? background
+        self.surfaceTertiary = surfaceTertiary ?? surfaceVariant
+        self.textPlaceholder = textPlaceholder ?? textTertiary
+        self.textInverse = textInverse ?? background
+        self.iconPrimary = iconPrimary ?? textPrimary
+        self.iconSecondary = iconSecondary ?? textSecondary
+        self.iconTertiary = iconTertiary ?? textTertiary
+        self.iconSelected = iconSelected ?? primary
+        self.iconDisabled = iconDisabled ?? textDisabled
+        self.borderSubtle = borderSubtle ?? separator
+        self.borderFocused = borderFocused ?? primary
+        self.disabled = disabled ?? separator
+        self.onDisabled = onDisabled ?? textDisabled
+        self.selection = selection ?? primaryContainer
+        self.overlay = overlay ?? Color.black.opacity(DSOpacity.mediaScrim)
+        self.shadow = shadow ?? Color.black.opacity(DSOpacity.primaryGlowLight)
+        self.skeleton = skeleton ?? surfaceVariant
+        self.skeletonHighlight = skeletonHighlight ?? surface
     }
 }
 

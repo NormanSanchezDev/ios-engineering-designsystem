@@ -193,7 +193,7 @@ ContentView()
     .dsTheme(DSTheme(colors: .brand))
 ```
 
-`DSColors` requires all of its colors. Without a theme, components use `DSColors.standard`, which is built around the brand color `#7D2AE8` and supports Light and Dark.
+The extended roles of `DSColors` are optional; the rest are required. Without a theme, components use `DSColors.standard`, which is built around the forest, sand and amber brand colors and supports Light and Dark.
 
 | Role | Colors | Use |
 |---|---|---|

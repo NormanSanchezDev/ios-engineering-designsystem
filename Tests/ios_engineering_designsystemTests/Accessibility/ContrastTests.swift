@@ -39,7 +39,9 @@ struct ContrastTests {
             ("onPrimaryContainer on primaryContainer", colors.onPrimaryContainer, colors.primaryContainer),
             ("onSecondary on secondary", colors.onSecondary, colors.secondary),
             ("secondary on surface", colors.secondary, colors.surface),
-            ("accent on surface", colors.accent, colors.surface),
+            ("onAccent on accent", colors.onAccent, colors.accent),
+            ("onAccentContainer on accentContainer", colors.onAccentContainer, colors.accentContainer),
+            ("onSecondaryContainer on secondaryContainer", colors.onSecondaryContainer, colors.secondaryContainer),
             ("onSuccess on success", colors.onSuccess, colors.success),
             ("success on successContainer", colors.success, colors.successContainer),
             ("success on surface", colors.success, colors.surface),
@@ -80,16 +82,16 @@ struct ContrastTests {
         #expect(ratio >= 3, "border on surface: \(ratio)")
     }
 
-    @Test("Given the default theme in Light, when resolving primary, then it is the brand color 7D2AE8")
+    @Test("Given the default theme in Light, when resolving primary, then it is the brand forest 20261E")
     func brandPrimary() {
         var environment = EnvironmentValues()
         environment.colorScheme = .light
 
         let resolved = DSTheme().colors.primary.resolve(in: environment)
 
-        #expect(abs(resolved.red * 255 - 0x7D) < 1.5)
-        #expect(abs(resolved.green * 255 - 0x2A) < 1.5)
-        #expect(abs(resolved.blue * 255 - 0xE8) < 1.5)
+        #expect(abs(resolved.red * 255 - 0x20) < 1.5)
+        #expect(abs(resolved.green * 255 - 0x26) < 1.5)
+        #expect(abs(resolved.blue * 255 - 0x1E) < 1.5)
     }
 
     private func contrastRatio(_ first: Color, _ second: Color, in environment: EnvironmentValues) -> Float {

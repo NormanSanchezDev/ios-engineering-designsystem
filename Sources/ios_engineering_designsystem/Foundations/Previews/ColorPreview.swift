@@ -28,6 +28,13 @@ internal struct ColorPalettePreview: View {
                 section(
                     "Brand",
                     colors: [
+                        ("Primary Pressed", theme.colors.primaryPressed),
+                        ("Secondary Container", theme.colors.secondaryContainer),
+                        ("On Secondary Container", theme.colors.onSecondaryContainer),
+                        ("On Accent", theme.colors.onAccent),
+                        ("Accent Pressed", theme.colors.accentPressed),
+                        ("Accent Container", theme.colors.accentContainer),
+                        ("On Accent Container", theme.colors.onAccentContainer),
                         ("Primary", theme.colors.primary),
                         ("On Primary", theme.colors.onPrimary),
                         ("Primary Container", theme.colors.primaryContainer),
@@ -41,6 +48,8 @@ internal struct ColorPalettePreview: View {
                 section(
                     "Background & Surface",
                     colors: [
+                        ("Background Grouped", theme.colors.backgroundGrouped),
+                        ("Surface Tertiary", theme.colors.surfaceTertiary),
                         ("Background", theme.colors.background),
                         ("Surface", theme.colors.surface),
                         ("Surface Variant", theme.colors.surfaceVariant),
@@ -51,6 +60,8 @@ internal struct ColorPalettePreview: View {
                 section(
                     "Typography",
                     colors: [
+                        ("Text Placeholder", theme.colors.textPlaceholder),
+                        ("Text Inverse", theme.colors.textInverse),
                         ("Text Primary", theme.colors.textPrimary),
                         ("Text Secondary", theme.colors.textSecondary),
                         ("Text Tertiary", theme.colors.textTertiary),
@@ -62,6 +73,8 @@ internal struct ColorPalettePreview: View {
                 section(
                     "Borders",
                     colors: [
+                        ("Border Subtle", theme.colors.borderSubtle),
+                        ("Border Focused", theme.colors.borderFocused),
                         ("Border", theme.colors.border),
                         ("Separator", theme.colors.separator)
                     ]
@@ -72,6 +85,30 @@ internal struct ColorPalettePreview: View {
                     colors: [
                         ("Gradient Start", theme.colors.gradientStart),
                         ("Gradient End", theme.colors.gradientEnd)
+                    ]
+                )
+
+                section(
+                    "Icons",
+                    colors: [
+                        ("Icon Primary", theme.colors.iconPrimary),
+                        ("Icon Secondary", theme.colors.iconSecondary),
+                        ("Icon Tertiary", theme.colors.iconTertiary),
+                        ("Icon Selected", theme.colors.iconSelected),
+                        ("Icon Disabled", theme.colors.iconDisabled)
+                    ]
+                )
+
+                section(
+                    "States",
+                    colors: [
+                        ("Disabled", theme.colors.disabled),
+                        ("On Disabled", theme.colors.onDisabled),
+                        ("Selection", theme.colors.selection),
+                        ("Overlay", theme.colors.overlay),
+                        ("Shadow", theme.colors.shadow),
+                        ("Skeleton", theme.colors.skeleton),
+                        ("Skeleton Highlight", theme.colors.skeletonHighlight)
                     ]
                 )
 
