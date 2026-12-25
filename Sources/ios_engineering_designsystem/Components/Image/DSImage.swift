@@ -51,7 +51,13 @@ public struct DSImage: View {
         theme.colors.surfaceVariant
             .aspectRatio(model.type.aspectRatio, contentMode: .fit)
             .overlay {
-                remoteImage
+                if let img = model.sourceName {
+                    Image(ImageResource(name: img, bundle: .module))
+                }
+                if let url = model.url {
+                    remoteImage
+                }
+
             }
             .frame(maxWidth: model.type.width)
             .clipShape(.rect(cornerRadius: model.type.cornerRadius))

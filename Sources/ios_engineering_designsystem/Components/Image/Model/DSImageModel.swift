@@ -11,6 +11,7 @@ import SwiftUI
 public struct DSImageModel {
 
     let url: URL?
+    let sourceName: String?
     let type: DSImageType
     let accessibilityLabel: LocalizedStringResource?
 
@@ -22,9 +23,11 @@ public struct DSImageModel {
     ///   - accessibilityLabel: Describes the image. `nil` marks it as decorative.
     public init(
         url: URL?,
+        sourceName: String? = nil,
         type: DSImageType = .banner,
         accessibilityLabel: LocalizedStringResource? = nil
     ) {
+        self.sourceName = sourceName
         self.url = url
         self.type = type
         self.accessibilityLabel = accessibilityLabel
