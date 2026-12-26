@@ -26,6 +26,22 @@ struct DSDialog: View {
         .padding(DSSpacing.spacing24)
     }
 
+    private var actions: ActionsModel {
+        ActionsModel(actions: (
+            buttonAction(model.primaryButton, perform: onPrimary),
+            model.secondaryButton.map { buttonAction($0, perform: onSecondary) },
+            nil
+        ))
+    }
+
+    private func buttonAction(_ button: DSButtonModel, perform action: @escaping () -> Void) -> ButtonAction {
+        var buttonAction = ButtonAction(title: button.title)
+        buttonAction.type = button.type
+        buttonAction.leadingIconName = button.systemImage
+        buttonAction.action = action
+        return buttonAction
+    }
+
     private var card: some View {
         VStack(alignment: .leading, spacing: DSSpacing.spacing16) {
             DSText(model: DSTextModel(text: model.title, textType: .title3))
@@ -34,14 +50,8 @@ struct DSDialog: View {
                 DSText(model: DSTextModel(text: message, textType: .body))
             }
 
-            VStack(spacing: DSSpacing.spacing8) {
-                DSButton(model: model.primaryButton, action: onPrimary)
-
-                if let secondaryButton = model.secondaryButton {
-                    DSButton(model: secondaryButton, action: onSecondary)
-                }
-            }
-            .frame(maxWidth: .infinity)
+            ActionsView(model: actions)
+                .frame(maxWidth: .infinity)
         }
         .padding(DSSpacing.spacing24)
         .frame(maxWidth: DSWidth.dialog, alignment: .leading)
