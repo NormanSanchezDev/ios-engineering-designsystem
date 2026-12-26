@@ -35,6 +35,20 @@ enum DSDateOfBirthFormat {
         return result
     }
 
+    static func edit(
+        from oldValue: String,
+        to newValue: String,
+        cursor: Int
+    ) -> DSMaskedEdit {
+        DSMaskedEdit(
+            from: oldValue,
+            to: newValue,
+            cursor: cursor,
+            digits: { digits(in: $0).map(String.init).joined() },
+            mask: masked
+        )
+    }
+
     static func isComplete(_ text: String) -> Bool {
         digits(in: text).count >= digitCount
     }

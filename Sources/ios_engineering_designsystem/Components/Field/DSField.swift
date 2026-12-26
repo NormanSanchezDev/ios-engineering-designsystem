@@ -44,6 +44,23 @@ import SwiftUI
 ///
 /// An error message in the model replaces the invalid date message.
 ///
+/// ## Phone number
+///
+/// With ``DSFieldType/phone`` the field accepts ten digits and writes `(##) ##-##-##-##` while typing.
+/// Separators appear only before a following digit, so deleting never leaves one behind.
+/// The bound text holds the digits alone, such as `5625068370`. A leading `+52` is removed.
+///
+/// ```swift
+/// DSField(
+///     model: DSFieldModel(
+///         title: "Phone",
+///         prompt: "(00) 00-00-00-00",
+///         type: .phone
+///     ),
+///     text: $phone
+/// )
+/// ```
+///
 /// ## Accessibility
 ///
 /// The input takes the title as its label and the error as its hint.
@@ -60,7 +77,11 @@ public struct DSField: View {
 
     @FocusState private var isFocused: Bool
 
-    @State private var dateText = ""
+    @State private var maskedText = ""
+
+    #if !os(watchOS)
+    @State private var selection: TextSelection?
+    #endif
 
     @Binding private var text: String
 
@@ -97,8 +118,12 @@ public struct DSField: View {
                 .foregroundStyle(theme.colors.textSecondary)
                 .accessibilityHidden(true)
             input
+                .dsFieldInputConfiguration(for: model.type)
                 .onChange(of: editedText.wrappedValue, initial: true) { oldValue, newValue in
                     textDidChange(from: oldValue, to: newValue)
+                }
+                .onChange(of: text, initial: true) { _, newValue in
+                    phoneDidChange(to: newValue)
                 }
                 .onChange(of: date?.wrappedValue, initial: true) { _, newValue in
                     dateDidChange(to: newValue)
@@ -125,39 +150,32 @@ public struct DSField: View {
     @ViewBuilder
     private var input: some View {
         switch model.type {
-        case .text:
+        case .text, .email:
             TextField(text: $text, prompt: prompt) {
                 Text(model.title)
             }
-        case .email:
-            emailInput
         case .password:
             SecureField(text: $text, prompt: prompt) {
                 Text(model.title)
             }
-            .textContentType(.password)
-        case .dateOfBirth:
-            dateOfBirthInput
+        case .dateOfBirth, .phone:
+            maskedTextField
         }
     }
 
-    private var dateOfBirthInput: some View {
+    private var maskedTextField: some View {
+        #if os(watchOS)
         TextField(text: editedText, prompt: prompt) {
             Text(model.title)
         }
-        #if os(iOS) || os(visionOS)
-        .keyboardType(.numberPad)
-        #endif
-    }
-
-    private var emailInput: some View {
-        TextField(text: $text, prompt: prompt) {
+        #else
+        TextField(
+            text: editedText,
+            selection: $selection,
+            prompt: prompt
+        ) {
             Text(model.title)
         }
-        .textContentType(.emailAddress)
-        #if os(iOS) || os(visionOS)
-        .keyboardType(.emailAddress)
-        .textInputAutocapitalization(.never)
         #endif
     }
 
@@ -176,7 +194,7 @@ public struct DSField: View {
     }
 
     private var editedText: Binding<String> {
-        date == nil ? $text : $dateText
+        date != nil || model.type == .phone ? $maskedText : $text
     }
 
     private var errorMessage: LocalizedStringResource? {
@@ -211,15 +229,75 @@ public struct DSField: View {
         from oldValue: String,
         to newValue: String
     ) {
-        guard case .dateOfBirth = model.type else {
+        guard let masked = masked(newValue) else {
             return
         }
-        let masked = DSDateOfBirthFormat.masked(newValue)
         guard masked == newValue else {
-            editedText.wrappedValue = masked
+            apply(from: oldValue, to: newValue)
             return
         }
-        guard oldValue != newValue, let date else {
+        guard oldValue != newValue else {
+            return
+        }
+        store(masked)
+    }
+
+    private func apply(
+        from oldValue: String,
+        to newValue: String
+    ) {
+        let cursor = cursorOffset(in: newValue)
+        let edit = model.type == .phone
+            ? DSPhoneFormat.edit(
+                from: oldValue,
+                to: newValue,
+                cursor: cursor
+            )
+            : DSDateOfBirthFormat.edit(
+                from: oldValue,
+                to: newValue,
+                cursor: cursor
+            )
+        editedText.wrappedValue = edit.text
+        moveCursor(to: edit.cursor, in: edit.text)
+    }
+
+    private func cursorOffset(in value: String) -> Int {
+        #if !os(watchOS)
+        if case .selection(let range) = selection?.indices {
+            return min(range.lowerBound.utf16Offset(in: value), value.count)
+        }
+        #endif
+        return value.count
+    }
+
+    private func moveCursor(
+        to offset: Int,
+        in value: String
+    ) {
+        #if !os(watchOS)
+        let index = value.index(value.startIndex, offsetBy: offset)
+        selection = TextSelection(insertionPoint: index)
+        #endif
+    }
+
+    private func masked(_ value: String) -> String? {
+        switch model.type {
+        case .dateOfBirth:
+            DSDateOfBirthFormat.masked(value)
+        case .phone:
+            DSPhoneFormat.masked(value)
+        case .text, .email, .password:
+            nil
+        }
+    }
+
+    private func store(_ masked: String) {
+        if model.type == .phone {
+            text = DSPhoneFormat.digits(in: masked)
+            return
+        }
+        guard let date else {
             return
         }
         let parsed = DSDateOfBirthFormat.date(from: masked)
@@ -228,12 +306,19 @@ public struct DSField: View {
         }
     }
 
+    private func phoneDidChange(to newValue: String) {
+        guard model.type == .phone, DSPhoneFormat.digits(in: maskedText) != newValue else {
+            return
+        }
+        maskedText = DSPhoneFormat.masked(newValue)
+    }
+
     private func dateDidChange(to newValue: Date?) {
-        let parsed = DSDateOfBirthFormat.date(from: dateText)
+        let parsed = DSDateOfBirthFormat.date(from: maskedText)
         guard date != nil, !DSDateOfBirthFormat.isSameDay(parsed, newValue) else {
             return
         }
-        dateText = newValue.map(DSDateOfBirthFormat.text(from:)) ?? ""
+        maskedText = newValue.map(DSDateOfBirthFormat.text(from:)) ?? ""
     }
 }
 
@@ -271,6 +356,31 @@ public struct DSField: View {
     }
     .preferredColorScheme(.dark)
     .dynamicTypeSize(.accessibility3)
+}
+
+#Preview("DSField · Phone") {
+    @Previewable @State var phone = ""
+    DSPreviewCanvas {
+        DSField(
+            model: DSFieldModel(
+                title: "Phone",
+                prompt: "(00) 00-00-00-00",
+                type: .phone
+            ),
+            text: $phone
+        )
+        Text(verbatim: "Digits: \(phone)")
+        Button {
+            phone = "5625068370"
+        } label: {
+            Text(verbatim: "Set number")
+        }
+        Button {
+            phone = ""
+        } label: {
+            Text(verbatim: "Clear")
+        }
+    }
 }
 
 #Preview("DSField · Date of birth") {

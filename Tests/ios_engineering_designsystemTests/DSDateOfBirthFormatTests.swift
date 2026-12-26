@@ -36,6 +36,33 @@ struct DSDateOfBirthFormatTests {
         #expect(result == expected)
     }
 
+    @Test(
+        "Given an edit in the middle, when masking it, then the cursor stays after the same digit",
+        arguments: [
+            ("04/06/1994", "04/0/1994", 4, "04/01/994", 4),
+            ("04/01/994", "04/071/994", 5, "04/07/1994", 5),
+            ("04/06/1994", "04/061994", 5, "04/01/994", 4),
+            ("04/06", "04/0", 4, "04/0", 4),
+            ("", "0", 1, "0", 1)
+        ]
+    )
+    func editing(
+        oldValue: String,
+        newValue: String,
+        cursor: Int,
+        expected: String,
+        expectedCursor: Int
+    ) {
+        let result = DSDateOfBirthFormat.edit(
+            from: oldValue,
+            to: newValue,
+            cursor: cursor
+        )
+
+        #expect(result.text == expected)
+        #expect(result.cursor == expectedCursor)
+    }
+
     @Test("Given a complete past date, when parsing, then it returns that day at noon")
     func parseValidDate() throws {
         let today = try day(2026, 12, 25)

@@ -101,7 +101,7 @@ struct SignInView: View {
 | `DSCard` | A surface for related content. Optional tap action, icons and background image. | `outlined`, `filled` |
 | `DSIconButton` | A round symbol-only action with a required VoiceOver label. | Same as `DSButton` |
 | `DSButtonProvider` | Sign in with Apple, Google, Facebook or LinkedIn, with each brand's colors, logo and phrase. Not themed and without Liquid Glass, as the brands require. | `signIn`, `signUp`, `continueWith` labels; `automatic`, `light`, `neutral`, `dark` styles; `rectangular`, `pill` shapes |
-| `DSField` | A labeled input with an error message. | `text`, `email`, `password`, `dateOfBirth` |
+| `DSField` | A labeled input with an error message. | `text`, `email`, `password`, `dateOfBirth`, `phone` |
 | `DSLabel` | A status message with a symbol, with or without a tinted background. | `error`, `success`, `warning`, `info` |
 | `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
 | `DSText` | Text with a semantic style from the theme. Renders `<b>`, `<i>`, `<a href>` and `<br>` too, with links in the theme link color and never underlined. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |

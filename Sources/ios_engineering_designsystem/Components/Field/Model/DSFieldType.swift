@@ -24,11 +24,16 @@ public enum DSFieldType: Equatable, Sendable {
     /// The message explains a complete date that does not exist, is in the future or is before 1900.
     case dateOfBirth(invalidMessage: LocalizedStringResource)
 
+    /// A ten digit phone number shown as `(##) ##-##-##-##`.
+    ///
+    /// The bound text keeps only the digits.
+    case phone
+
     var disablesAutocorrection: Bool {
         switch self {
         case .text:
             false
-        case .email, .password, .dateOfBirth:
+        case .email, .password, .dateOfBirth, .phone:
             true
         }
     }

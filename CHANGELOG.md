@@ -16,6 +16,7 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ### Added
 
+- `DSFieldType.phone`: `DSField` masks ten digits as `(##) ##-##-##-##` and binds the digits alone.
 - `dsAlert(_:)` and `DSAlertModel`: a themed alert with a single dismiss button.
 - `DSOpacity.darkness`: `DSVideoBackground` now darkens the whole video by default.
 - `DSVideoBackground` crossfades through several videos with `DSVideoSource.designSystemFor(_:)`, with the `DSAnimation.mediaChange` token.
