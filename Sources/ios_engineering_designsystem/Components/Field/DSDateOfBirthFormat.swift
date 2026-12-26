@@ -44,9 +44,14 @@ enum DSDateOfBirthFormat {
             from: oldValue,
             to: newValue,
             cursor: cursor,
-            digits: { digits(in: $0).map(String.init).joined() },
+            digits: digitText(in:),
             mask: masked
         )
+    }
+
+    private static func digitText(in input: String) -> String {
+        let values = digits(in: input)
+        return values.reduce(into: "") { $0.append(String($1)) }
     }
 
     static func isComplete(_ text: String) -> Bool {
