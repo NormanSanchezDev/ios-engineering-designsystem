@@ -1,5 +1,5 @@
 //
-//  DSCommonHeaderModel.swift
+//  DSHeaderModel.swift
 //  ios-engineering-designsystem
 //
 //  Created by Norman Sánchez on 20/12/26.
@@ -7,13 +7,13 @@
 
 import SwiftUI
 
-/// The content of a ``DSCommonHeader``.
+/// The content of a ``DSHeaderView``.
 public struct DSHeaderModel {
 
     let title: DSHeaderTitle
-    let titleColor: Color
+    let titleColor: Color?
     let subtitle: LocalizedStringResource
-    let subtitleColor: Color
+    let subtitleColor: Color?
     let type: DSHeaderType
 
     /// Creates a header configuration with a fixed title.
@@ -22,13 +22,13 @@ public struct DSHeaderModel {
     ///   - title: The main heading.
     ///   - subtitle: The supporting heading.
     ///   - type: The visual hierarchy of the header.
-    ///   - titleColor: The color of the title.
-    ///   - subtitleColor: The color of the subtitle.
+    ///   - titleColor: The color of the title. `nil` uses the primary text color of the theme.
+    ///   - subtitleColor: The color of the subtitle. `nil` uses the secondary text color of the theme.
     public init(
         title: LocalizedStringResource,
-        titleColor: Color = .primary,
+        titleColor: Color? = nil,
         subtitle: LocalizedStringResource,
-        subtitleColor: Color = .secondary,
+        subtitleColor: Color? = nil,
         type: DSHeaderType = .primary,
     ) {
         self.title = .text(title)
@@ -44,14 +44,14 @@ public struct DSHeaderModel {
     ///   - title: The main heading, fixed or animated.
     ///   - subtitle: The supporting heading.
     ///   - type: The visual hierarchy of the header.
-    ///   - titleColor: The color of the title.
-    ///   - subtitleColor: The color of the subtitle.
+    ///   - titleColor: The color of the title. `nil` uses the primary text color of the theme.
+    ///   - subtitleColor: The color of the subtitle. `nil` uses the secondary text color of the theme.
     public init(
         title: DSHeaderTitle,
         subtitle: LocalizedStringResource,
         type: DSHeaderType = .primary,
-        titleColor: Color = .primary,
-        subtitleColor: Color = .secondary,
+        titleColor: Color? = nil,
+        subtitleColor: Color? = nil,
     ) {
         self.title = title
         self.subtitle = subtitle

@@ -53,11 +53,12 @@ public struct DSVideo: View {
             .clipShape(.rect(cornerRadius: DSRadius.radius12))
             .accessibilityLabel(Text(model.accessibilityLabel))
             .task(id: model.url) {
-                let newPlayback = DSVideoPlayback(model: model)
-                playback = newPlayback
+                let current = playback?.url == model.url ? playback : nil
+                let resolved = current ?? DSVideoPlayback(model: model)
+                playback = resolved
 
                 if model.autoplays && !reduceMotion {
-                    newPlayback.player.play()
+                    resolved.player.play()
                 }
             }
             .onChange(of: model.isMuted) { _, isMuted in

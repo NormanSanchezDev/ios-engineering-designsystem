@@ -19,6 +19,7 @@ public struct DSImageModel {
     ///
     /// - Parameters:
     ///   - url: The image address. `nil` shows the failure placeholder.
+    ///   - sourceName: An image of the Design System asset catalog, shown instead of `url`.
     ///   - type: The semantic variant.
     ///   - accessibilityLabel: Describes the image. `nil` marks it as decorative.
     public init(

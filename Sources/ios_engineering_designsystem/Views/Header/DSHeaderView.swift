@@ -1,5 +1,5 @@
 //
-//  DSCommonHeader.swift
+//  DSHeaderView.swift
 //  ios-engineering-designsystem
 //
 //  Created by Norman Sánchez on 20/12/26.
@@ -11,23 +11,23 @@ import SwiftUI
 ///
 /// ## Overview
 ///
-/// Use `DSCommonHeader` at the top of a screen, or pass its model to ``DSChildrenView``.
+/// Use `DSHeaderView` at the top of a screen, or pass its model to ``DSChildrenView``.
 ///
 /// ```swift
-/// DSCommonHeader(
-///     model: DSCommonHeaderModel(
+/// DSHeaderView(
+///     model: DSHeaderModel(
 ///         title: "Profile",
 ///         subtitle: "Your account"
 ///     )
 /// )
 /// ```
 ///
-/// The title is fixed text by default. Pass a ``DSCommonHeaderTitle/animated(texts:type:interval:)``
+/// The title is fixed text by default. Pass a ``DSHeaderTitle/animated(texts:type:interval:)``
 /// title to rotate through several strings with a ``DSAnimatedTextType``.
 ///
 /// ```swift
-/// DSCommonHeader(
-///     model: DSCommonHeaderModel(
+/// DSHeaderView(
+///     model: DSHeaderModel(
 ///         title: .animated(
 ///             texts: [
 ///                 "Welcome",
@@ -55,6 +55,8 @@ import SwiftUI
 /// Behaves the same on iOS and macOS.
 public struct DSHeaderView: View {
 
+    @Environment(\.dsTheme) private var theme
+
     private let model: DSHeaderModel
 
     /// Creates a header.
@@ -67,9 +69,9 @@ public struct DSHeaderView: View {
     public var body: some View {
         VStack(alignment: .leading) {
             title
-                .foregroundColor(model.titleColor)
+                .foregroundStyle(model.titleColor ?? theme.colors.textPrimary)
             subtitle
-                .foregroundColor(model.subtitleColor)
+                .foregroundStyle(model.subtitleColor ?? theme.colors.textSecondary)
         }
     }
 

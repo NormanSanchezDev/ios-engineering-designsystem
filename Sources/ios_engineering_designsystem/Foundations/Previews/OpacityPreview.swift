@@ -43,6 +43,7 @@ internal struct OpacityPreview: View {
                 }
             swatch("mediaScrim", opacity: DSOpacity.mediaScrim)
             swatch("darkness", opacity: DSOpacity.darkness)
+            swatch("tintedSurface", opacity: DSOpacity.tintedSurface)
             swatch("pressed", opacity: DSOpacity.pressed)
             swatch("disabled", opacity: DSOpacity.disabled)
             swatch("ambientStartLight", opacity: DSOpacity.ambientStartLight)

@@ -127,6 +127,7 @@ public struct DSCard<Content: View>: View {
             .fill(fill)
             .overlay {
                 backgroundImage
+                    .allowsHitTesting(false)
             }
             .clipShape(shape)
     }

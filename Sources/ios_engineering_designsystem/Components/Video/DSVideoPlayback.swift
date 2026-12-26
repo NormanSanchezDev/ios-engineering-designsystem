@@ -6,10 +6,12 @@
 //
 
 import AVFoundation
+import Foundation
 
 @MainActor
 struct DSVideoPlayback {
 
+    let url: URL
     let player: AVQueuePlayer
     let looper: AVPlayerLooper?
 
@@ -26,6 +28,7 @@ struct DSVideoPlayback {
             player.insert(item, after: nil)
         }
 
+        self.url = model.url
         self.player = player
     }
 }

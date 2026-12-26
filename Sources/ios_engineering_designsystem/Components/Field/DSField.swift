@@ -25,6 +25,25 @@ import SwiftUI
 /// )
 /// ```
 ///
+/// ## Date of birth
+///
+/// With ``DSFieldType/dateOfBirth(invalidMessage:)`` the field accepts eight digits and writes the
+/// slashes of `dd/MM/yyyy` while typing. The date is `nil` until the text is a real day between 1900
+/// and today. It uses the Gregorian calendar and noon in the device time zone.
+///
+/// ```swift
+/// DSField(
+///     model: DSFieldModel(
+///         title: "Date of birth",
+///         prompt: "dd/mm/yyyy",
+///         type: .dateOfBirth(invalidMessage: "Write a valid date.")
+///     ),
+///     date: $birthDate
+/// )
+/// ```
+///
+/// An error message in the model replaces the invalid date message.
+///
 /// ## Accessibility
 ///
 /// The input takes the title as its label and the error as its hint.
@@ -41,7 +60,11 @@ public struct DSField: View {
 
     @FocusState private var isFocused: Bool
 
+    @State private var dateText = ""
+
     @Binding private var text: String
+
+    private let date: Binding<Date?>?
 
     private let model: DSFieldModel
 
@@ -53,6 +76,18 @@ public struct DSField: View {
     public init(model: DSFieldModel, text: Binding<String>) {
         self.model = model
         self._text = text
+        self.date = nil
+    }
+
+    /// Creates a date of birth field.
+    ///
+    /// - Parameters:
+    ///   - model: The title, prompt, error and a ``DSFieldType/dateOfBirth(invalidMessage:)`` type.
+    ///   - date: The entered day, or `nil` while the text is incomplete or not valid.
+    public init(model: DSFieldModel, date: Binding<Date?>) {
+        self.model = model
+        self._text = .constant("")
+        self.date = date
     }
 
     public var body: some View {
@@ -62,6 +97,12 @@ public struct DSField: View {
                 .foregroundStyle(theme.colors.textSecondary)
                 .accessibilityHidden(true)
             input
+                .onChange(of: editedText.wrappedValue, initial: true) { oldValue, newValue in
+                    textDidChange(from: oldValue, to: newValue)
+                }
+                .onChange(of: date?.wrappedValue, initial: true) { _, newValue in
+                    dateDidChange(to: newValue)
+                }
                 .focused($isFocused)
                 .textFieldStyle(.plain)
                 .autocorrectionDisabled(model.type.disablesAutocorrection)
@@ -74,11 +115,11 @@ public struct DSField: View {
                     shape.strokeBorder(borderColor, lineWidth: DSShapes.borderWidth)
                 }
                 .accessibilityLabel(Text(model.title))
-                .accessibilityHint(model.errorMessage.map { Text($0) } ?? Text(verbatim: ""))
+                .accessibilityHint(errorMessage.map { Text($0) } ?? Text(verbatim: ""))
             errorLabel
                 .transition(.opacity)
         }
-        .animation(reduceMotion ? nil : DSAnimation.standard, value: model.errorMessage != nil)
+        .animation(reduceMotion ? nil : DSAnimation.standard, value: errorMessage != nil)
     }
 
     @ViewBuilder
@@ -95,7 +136,18 @@ public struct DSField: View {
                 Text(model.title)
             }
             .textContentType(.password)
+        case .dateOfBirth:
+            dateOfBirthInput
         }
+    }
+
+    private var dateOfBirthInput: some View {
+        TextField(text: editedText, prompt: prompt) {
+            Text(model.title)
+        }
+        #if os(iOS) || os(visionOS)
+        .keyboardType(.numberPad)
+        #endif
     }
 
     private var emailInput: some View {
@@ -111,7 +163,7 @@ public struct DSField: View {
 
     @ViewBuilder
     private var errorLabel: some View {
-        if let errorMessage = model.errorMessage {
+        if let errorMessage {
             Label {
                 Text(errorMessage)
             } icon: {
@@ -123,6 +175,23 @@ public struct DSField: View {
         }
     }
 
+    private var editedText: Binding<String> {
+        date == nil ? $text : $dateText
+    }
+
+    private var errorMessage: LocalizedStringResource? {
+        model.errorMessage ?? invalidDateMessage
+    }
+
+    private var invalidDateMessage: LocalizedStringResource? {
+        guard case .dateOfBirth(let message) = model.type else {
+            return nil
+        }
+        let value = editedText.wrappedValue
+        let isInvalid = DSDateOfBirthFormat.isComplete(value) && DSDateOfBirthFormat.date(from: value) == nil
+        return isInvalid ? message : nil
+    }
+
     private var prompt: Text? {
         model.prompt.map { Text($0) }
     }
@@ -132,10 +201,39 @@ public struct DSField: View {
     }
 
     private var borderColor: Color {
-        if model.errorMessage != nil {
+        if errorMessage != nil {
             return theme.colors.error
         }
         return isFocused ? theme.colors.borderFocused : theme.colors.border
+    }
+
+    private func textDidChange(
+        from oldValue: String,
+        to newValue: String
+    ) {
+        guard case .dateOfBirth = model.type else {
+            return
+        }
+        let masked = DSDateOfBirthFormat.masked(newValue)
+        guard masked == newValue else {
+            editedText.wrappedValue = masked
+            return
+        }
+        guard oldValue != newValue, let date else {
+            return
+        }
+        let parsed = DSDateOfBirthFormat.date(from: masked)
+        if !DSDateOfBirthFormat.isSameDay(parsed, date.wrappedValue) {
+            date.wrappedValue = parsed
+        }
+    }
+
+    private func dateDidChange(to newValue: Date?) {
+        let parsed = DSDateOfBirthFormat.date(from: dateText)
+        guard date != nil, !DSDateOfBirthFormat.isSameDay(parsed, newValue) else {
+            return
+        }
+        dateText = newValue.map(DSDateOfBirthFormat.text(from:)) ?? ""
     }
 }
 
@@ -173,6 +271,31 @@ public struct DSField: View {
     }
     .preferredColorScheme(.dark)
     .dynamicTypeSize(.accessibility3)
+}
+
+#Preview("DSField · Date of birth") {
+    @Previewable @State var birthDate: Date?
+    DSPreviewCanvas {
+        DSField(
+            model: DSFieldModel(
+                title: "Date of birth",
+                prompt: "dd/mm/yyyy",
+                type: .dateOfBirth(invalidMessage: "Write a valid date.")
+            ),
+            date: $birthDate
+        )
+        Text(verbatim: "Date: \(birthDate?.formatted(date: .long, time: .shortened) ?? "nil")")
+        Button {
+            birthDate = .now
+        } label: {
+            Text(verbatim: "Set today")
+        }
+        Button {
+            birthDate = nil
+        } label: {
+            Text(verbatim: "Clear")
+        }
+    }
 }
 
 #endif

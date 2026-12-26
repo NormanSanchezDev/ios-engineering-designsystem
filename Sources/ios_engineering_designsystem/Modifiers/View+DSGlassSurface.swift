@@ -26,13 +26,17 @@ public extension View {
         glassEffect(.regular.tint(tint).interactive(), in: .capsule)
         #endif
     }
-    
-    @ViewBuilder
+
+    /// Places content on a rounded, tinted card.
+    ///
+    /// - Parameter tint: The color of the card.
+    /// - Returns: The content with padding over the card.
     func dsBackgroundCard(_ tint: Color) -> some View {
         self
             .padding()
             .background {
-                RoundedRectangle(cornerRadius: DSRadius.radius12).fill(tint.opacity(0.7)).opacity(DSRadius.radius12)
+                RoundedRectangle(cornerRadius: DSRadius.radius12)
+                    .fill(tint.opacity(DSOpacity.tintedSurface))
             }
     }
 }

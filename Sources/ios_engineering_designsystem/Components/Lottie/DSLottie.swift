@@ -35,7 +35,7 @@ public struct DSLottie: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var animation: LottieAnimation?
+    @State private var source: LottieAnimationSource?
     @State private var hasFailed = false
 
     private let model: DSLottieModel
@@ -54,26 +54,35 @@ public struct DSLottie: View {
             .accessibilityAddTraits(.isImage)
             .accessibilityHidden(model.accessibilityLabel == nil)
             .task(id: model.source) {
-                animation = nil
+                source = nil
                 hasFailed = false
-                animation = await model.source.load()
-                hasFailed = animation == nil && !Task.isCancelled
+                source = await model.source.load()
+                hasFailed = source == nil && !Task.isCancelled
             }
     }
 
     @ViewBuilder
     private var content: some View {
-        if let animation {
-            LottieView(animation: animation)
-                .playbackMode(playbackMode)
-                .resizable()
-                .aspectRatio(animation.size, contentMode: .fit)
-        } else if hasFailed {
+        switch source {
+        case let .lottieAnimation(animation):
+            player(LottieView(animation: animation), size: animation.size)
+        case let .dotLottieFile(file):
+            player(LottieView(dotLottieFile: file), size: file.animations.first?.animation.size)
+        case nil where hasFailed:
             Image(systemName: "exclamationmark.triangle")
                 .foregroundStyle(theme.colors.textTertiary)
-        } else {
+        case nil:
+            ProgressView()
+        @unknown default:
             ProgressView()
         }
+    }
+
+    private func player(_ view: LottieView<EmptyView>, size: CGSize?) -> some View {
+        view
+            .playbackMode(playbackMode)
+            .resizable()
+            .aspectRatio(size.map { $0.width / $0.height }, contentMode: .fit)
     }
 
     private var playbackMode: LottiePlaybackMode {

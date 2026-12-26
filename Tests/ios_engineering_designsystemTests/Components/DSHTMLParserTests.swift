@@ -86,6 +86,14 @@ struct DSHTMLParserTests {
         #expect(String(result.characters) == "2 < 3")
     }
 
+    @Test("Given a lone angle bracket before a tag, when parsing, then the tag still applies")
+    func loneBracketBeforeTag() {
+        let result = parser.parse("2 < 3 <b>ok</b>")
+
+        #expect(String(result.characters) == "2 < 3 ok")
+        #expect(result.runs.last?.inlinePresentationIntent == .stronglyEmphasized)
+    }
+
     @Test("Given text with no markup, when checking, then it is plain")
     func plain() {
         #expect(!DSHTMLParser.containsMarkup("Hola"))

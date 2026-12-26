@@ -22,6 +22,9 @@ public enum DSOpacity: Sendable {
     /// A layer that keeps text readable over an image.
     public static let scrim: Double = 0.9
 
+    /// The tint of a card drawn with `dsBackgroundCard(_:)`.
+    public static let tintedSurface: Double = 0.7
+
     /// The default black fade over ``DSImageBackground``.
     public static let mediaScrim: Double = 0.6
 

@@ -67,6 +67,8 @@ public struct DSVideoBackground<Content: View>: View {
 
     @State private var clips: [DSVideoClip] = []
 
+    @State private var startedSource: DSVideoSource?
+
     private let model: DSVideoBackgroundModel
 
     private let content: Content
@@ -149,8 +151,22 @@ public struct DSVideoBackground<Content: View>: View {
     }
 
     private func start() {
+        guard startedSource != model.source || clips.isEmpty else {
+            resume()
+            return
+        }
+        startedSource = model.source
         clips = []
         show(0)
+    }
+
+    private func resume() {
+        guard !reduceMotion else {
+            return
+        }
+        for clip in clips {
+            clip.playback.player.play()
+        }
     }
 
     private func show(_ index: Int) {

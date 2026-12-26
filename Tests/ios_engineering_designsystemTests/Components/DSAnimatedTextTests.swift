@@ -56,4 +56,18 @@ struct DSAnimatedTextTests {
         #expect(model.type == .flip)
         #expect(model.interval == DSAnimation.textInterval)
     }
+
+    @Test("Given an interval of zero, when checking cycling, then it does not cycle")
+    func zeroIntervalDoesNotCycle() {
+        let model = DSAnimatedTextModel(
+            texts: [
+                "a",
+                "b"
+            ],
+            textType: .body,
+            interval: .zero
+        )
+
+        #expect(!model.cycles)
+    }
 }

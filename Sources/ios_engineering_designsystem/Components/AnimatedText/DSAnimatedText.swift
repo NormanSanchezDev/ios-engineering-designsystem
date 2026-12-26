@@ -85,9 +85,17 @@ public struct DSAnimatedText: View {
         }
         .animation(DSAnimation.textChange, value: currentIndex)
         .accessibilityAddTraits(.updatesFrequently)
-        .task(id: autoplays) {
+        .task(id: schedule) {
             await advance()
         }
+    }
+
+    private var schedule: DSAnimatedTextSchedule {
+        DSAnimatedTextSchedule(
+            autoplays: autoplays,
+            count: model.texts.count,
+            interval: model.interval
+        )
     }
 
     private var autoplays: Bool {
@@ -118,6 +126,13 @@ public struct DSAnimatedText: View {
             automaticIndex = model.index(after: automaticIndex)
         }
     }
+}
+
+private struct DSAnimatedTextSchedule: Hashable {
+
+    let autoplays: Bool
+    let count: Int
+    let interval: Duration
 }
 
 #if DEBUG

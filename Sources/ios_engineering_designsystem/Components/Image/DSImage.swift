@@ -51,16 +51,17 @@ public struct DSImage: View {
         theme.colors.surfaceVariant
             .aspectRatio(model.type.aspectRatio, contentMode: .fit)
             .overlay {
-                if let img = model.sourceName {
-                    Image(ImageResource(name: img, bundle: .module))
-                }
-                if let url = model.url {
+                if let sourceName = model.sourceName {
+                    Image(ImageResource(name: sourceName, bundle: .module))
+                        .resizable()
+                        .scaledToFill()
+                } else {
                     remoteImage
                 }
-
             }
             .frame(maxWidth: model.type.width)
             .clipShape(.rect(cornerRadius: model.type.cornerRadius))
+            .contentShape(.rect(cornerRadius: model.type.cornerRadius))
             .accessibilityElement()
             .accessibilityLabel(model.accessibilityLabel.map { Text($0) } ?? Text(verbatim: ""))
             .accessibilityAddTraits(.isImage)

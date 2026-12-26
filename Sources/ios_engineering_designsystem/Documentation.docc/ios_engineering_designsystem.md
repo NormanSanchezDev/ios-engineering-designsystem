@@ -84,10 +84,16 @@ DSButtonModel(title: LocalizedStringResource("Continue", bundle: #bundle))
 - ``DSVideoAsset``
 - ``DSScrimEdge``
 - ``DSChildrenView``
-- ``DSCommonHeader``
-- ``DSCommonHeaderModel``
-- ``DSCommonHeaderTitle``
+- ``DSHeaderView``
+- ``DSHeaderModel``
+- ``DSHeaderTitle``
 - ``DSHeaderType``
+
+### Status
+
+- ``DSLabel``
+- ``DSLabelModel``
+- ``DSLabelType``
 
 ### Input and media
 

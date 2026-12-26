@@ -15,7 +15,7 @@ import SwiftUI
 ///
 /// ```swift
 /// DSChildrenView(
-///     commonHeader: DSCommonHeaderModel(
+///     commonHeader: DSHeaderModel(
 ///         title: "Profile",
 ///         subtitle: "Your account"
 ///     )

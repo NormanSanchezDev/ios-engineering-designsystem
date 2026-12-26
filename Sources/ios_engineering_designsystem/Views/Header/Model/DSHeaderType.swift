@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// The visual hierarchy of a ``DSCommonHeader``.
+/// The visual hierarchy of a ``DSHeaderView``.
 public enum DSHeaderType: Sendable {
 
     /// The header of a landing screen, with a display title and subtitle.

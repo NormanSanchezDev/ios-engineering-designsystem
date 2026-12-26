@@ -42,6 +42,12 @@ struct DSHTMLParser {
         var remaining = html[...]
 
         while let open = remaining.firstIndex(of: "<") {
+            let afterOpen = remaining.index(after: open)
+            guard Self.startsTag(remaining[afterOpen...]) else {
+                builder.append(Self.decoded(remaining[..<afterOpen]))
+                remaining = remaining[afterOpen...]
+                continue
+            }
             guard let close = remaining[open...].firstIndex(of: ">") else {
                 break
             }
@@ -51,6 +57,11 @@ struct DSHTMLParser {
         }
         builder.append(Self.decoded(remaining))
         return builder.result
+    }
+
+    private static func startsTag(_ text: Substring) -> Bool {
+        let name = text.first == "/" ? text.dropFirst() : text
+        return name.first?.isLetter == true || text.first == "!"
     }
 
     private static func decoded(_ text: Substring) -> String {

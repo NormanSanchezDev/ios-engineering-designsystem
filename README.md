@@ -101,10 +101,11 @@ struct SignInView: View {
 | `DSCard` | A surface for related content. Optional tap action, icons and background image. | `outlined`, `filled` |
 | `DSIconButton` | A round symbol-only action with a required VoiceOver label. | Same as `DSButton` |
 | `DSButtonProvider` | Sign in with Apple, Google, Facebook or LinkedIn, with each brand's colors, logo and phrase. Not themed and without Liquid Glass, as the brands require. | `signIn`, `signUp`, `continueWith` labels; `automatic`, `light`, `neutral`, `dark` styles; `rectangular`, `pill` shapes |
-| `DSField` | A labeled input with an error message. | `text`, `email`, `password` |
+| `DSField` | A labeled input with an error message. | `text`, `email`, `password`, `dateOfBirth` |
+| `DSLabel` | A status message with a symbol, with or without a tinted background. | `error`, `success`, `warning`, `info` |
 | `DSImage` | A remote image with loading and failure states. | `banner`, `thumbnail`, `avatar` |
 | `DSText` | Text with a semantic style from the theme. Renders `<b>`, `<i>`, `<a href>` and `<br>` too, with links in the theme link color and never underlined. | `title`, `title2`, `title3`, `body`, `caption`, `footnote`, `overline` |
-| `DSBackground` | A screen background with a gradient and slow glows from the theme. | |
+| `DSBackground` | A flat screen background with a faint dot grid from the theme. | |
 | `DSImageBackground` | A full screen remote image behind your content, with an adjustable black fade for legibility. | `scrimOpacity`, `scrimEdge` (`top`, `bottom`, `all`) |
 | `DSVideoBackground` | A full screen muted looping video behind your content, darkened by an adjustable black layer. Reads a file from your bundle, a Design System video or a URL, or crossfades through several Design System videos. | `source`, `scrimOpacity`, `scrimEdge`, `loops` |
 | `DSLottie` | A Lottie animation from a bundle or URL. Respects Reduce Motion. | |
@@ -236,7 +237,7 @@ Use these for layout, so your screens line up with the components.
 | `DSRadius` | `radius12` |
 | `DSHeight` | `avatar`, `thumbnail`, `carousel`, `minimumTarget` |
 | `DSWidth` | `popover`, `dialog`, `sheet` |
-| `DSOpacity` | `scrim`, `mediaScrim`, `darkness`, `pressed`, `disabled`, and the `ambient` and `Glow` values of `DSBackground` |
+| `DSOpacity` | `scrim`, `mediaScrim`, `darkness`, `tintedSurface`, `pressed`, `disabled`, and the `ambient` and `Glow` values of `DSBackground` |
 | `DSAnimation` | `press`, `standard`, `ambient`, `pressedScale`, `pressedSurfaceScale` |
 | `DSShapes` | `borderWidth`, `squareRatio`, `bannerRatio` |
 | `DSFontSize` | `title`, `title2`, `title3`, `headline`, `body`, `subheadline`, `footnote`, `caption`, `caption2` |

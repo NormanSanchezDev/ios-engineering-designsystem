@@ -21,6 +21,7 @@ public enum DSProvider: Sendable, Identifiable, CaseIterable {
 
     /// Sign In with LinkedIn.
     case linkedin
-    
+
+    /// The provider itself, so lists can iterate over every case.
     public var id: Self { self }
 }

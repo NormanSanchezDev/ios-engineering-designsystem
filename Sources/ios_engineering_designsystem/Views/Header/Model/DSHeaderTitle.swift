@@ -1,5 +1,5 @@
 //
-//  DSCommonHeaderTitle.swift
+//  DSHeaderTitle.swift
 //  ios-engineering-designsystem
 //
 //  Created by Norman Sánchez on 21/12/26.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// The title of a ``DSCommonHeader``.
+/// The title of a ``DSHeaderView``.
 public enum DSHeaderTitle {
 
     /// A fixed title.

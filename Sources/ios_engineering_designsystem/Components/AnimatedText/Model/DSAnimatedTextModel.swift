@@ -22,6 +22,7 @@ public struct DSAnimatedTextModel {
     ///   - textType: The semantic style of every string.
     ///   - type: How one string is replaced by the next.
     ///   - interval: How long each string stays on screen. Defaults to ``DSAnimation/textInterval``.
+    ///     Zero or less keeps the first string.
     public init(
         texts: [LocalizedStringResource],
         textType: DSTextType,
@@ -35,7 +36,7 @@ public struct DSAnimatedTextModel {
     }
 
     var cycles: Bool {
-        texts.count > 1
+        texts.count > 1 && interval > .zero
     }
 
     func index(after index: Int) -> Int {
