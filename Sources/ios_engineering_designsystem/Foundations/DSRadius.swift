@@ -11,5 +11,7 @@ import Foundation
 public enum DSRadius: Sendable {
     /// Corner radius of 12 points.
     public static let radius12: CGFloat = 12
+    /// Corner radius of 40 points.
+    public static let radius40: CGFloat = 40
 }
 
