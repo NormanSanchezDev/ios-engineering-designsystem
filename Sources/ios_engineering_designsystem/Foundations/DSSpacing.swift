@@ -29,4 +29,8 @@ public enum DSSpacing {
     public static let spacing80: CGFloat = 80
     /// Spacing of 100 points.
     public static let spacing100: CGFloat = 100
+    /// Spacing of 300 points.
+    public static let spacing300: CGFloat = 300
+    /// Spacing of 500 points.
+    public static let spacing500: CGFloat = 500
 }

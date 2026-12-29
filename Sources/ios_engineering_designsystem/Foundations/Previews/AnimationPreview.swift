@@ -27,6 +27,23 @@ internal struct AnimationPreview: View {
                 animation: DSAnimation.standard,
                 scale: DSAnimation.pressedSurfaceScale
             )
+            sample(
+                "ambient, scale \(DSAnimation.pressedScale)",
+                animation: DSAnimation.ambient,
+                scale: DSAnimation.pressedScale
+            )
+            sample(
+                "textChange, scale \(DSAnimation.textScale)",
+                animation: DSAnimation.textChange,
+                scale: DSAnimation.textScale
+            )
+            Text(
+                verbatim: "textInterval \(DSAnimation.textInterval), flipAngle \(DSAnimation.flipAngle), "
+                    + "flipPerspective \(DSAnimation.flipPerspective), slideDistance \(DSAnimation.slideDistance), "
+                    + "textBlurRadius \(DSAnimation.textBlurRadius)"
+            )
+            .font(theme.typography.caption)
+            .foregroundStyle(theme.colors.textSecondary)
             Toggle("Play", isOn: $isActive)
         }
     }

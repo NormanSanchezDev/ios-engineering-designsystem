@@ -16,7 +16,6 @@ internal struct HeightPreview: View {
     private let tokens: [(String, CGFloat)] = [
         ("minimumTarget", DSHeight.minimumTarget),
         ("avatar", DSHeight.avatar),
-        ("height80", CGFloat(DSHeight.height80)),
         ("thumbnail", DSHeight.thumbnail),
         ("carousel", DSHeight.carousel)
     ]

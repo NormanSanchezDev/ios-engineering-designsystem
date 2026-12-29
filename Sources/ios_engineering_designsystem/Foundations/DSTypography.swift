@@ -22,6 +22,12 @@ import SwiftUI
 /// ```
 public struct DSTypography: Sendable {
 
+    /// The font of ``DSTextType/displayLarge``.
+    public let displayLarge: Font
+
+    /// The font of ``DSTextType/displaySmall``.
+    public let displaySmall: Font
+
     /// Titles of cards and sections inside components.
     public let title: Font
 
@@ -61,6 +67,8 @@ public struct DSTypography: Sendable {
     ///   - heading3: The heading of a subsection.
     ///   - footnote: Notes and legal text.
     ///   - overline: A short label above a heading.
+    ///   - displayLarge: The title of a landing screen.
+    ///   - displaySmall: The subtitle of a landing screen.
     public init(
         title: Font = .headline,
         body: Font = .body,
@@ -70,8 +78,12 @@ public struct DSTypography: Sendable {
         heading2: Font = .title2.bold(),
         heading3: Font = .title3.bold(),
         footnote: Font = .footnote,
-        overline: Font = .caption2
+        overline: Font = .caption2,
+        displayLarge: Font = .largeTitle.bold(),
+        displaySmall: Font = .title.bold()
     ) {
+        self.displayLarge = displayLarge
+        self.displaySmall = displaySmall
         self.title = title
         self.body = body
         self.label = label
@@ -81,5 +93,80 @@ public struct DSTypography: Sendable {
         self.heading3 = heading3
         self.footnote = footnote
         self.overline = overline
+    }
+
+    /// Creates the typography of a font family.
+    ///
+    /// The custom sizes match the default iOS text sizes and scale with Dynamic Type on
+    /// every platform. ``DSFont/system`` gives the same result as the default typography.
+    ///
+    /// - Parameter font: The font family of every semantic style.
+    public init(font: DSFont) {
+        guard
+            let regular = font.regular,
+            let semibold = font.semibold,
+            let bold = font.bold
+        else {
+            self.init()
+            return
+        }
+
+        self.init(
+            title: .custom(
+                semibold,
+                size: DSFontSize.headline,
+                relativeTo: .headline
+            ),
+            body: .custom(
+                regular,
+                size: DSFontSize.body,
+                relativeTo: .body
+            ),
+            label: .custom(
+                regular,
+                size: DSFontSize.subheadline,
+                relativeTo: .subheadline
+            ),
+            caption: .custom(
+                regular,
+                size: DSFontSize.caption,
+                relativeTo: .caption
+            ),
+            heading: .custom(
+                bold,
+                size: DSFontSize.title,
+                relativeTo: .title
+            ),
+            heading2: .custom(
+                bold,
+                size: DSFontSize.title2,
+                relativeTo: .title2
+            ),
+            heading3: .custom(
+                bold,
+                size: DSFontSize.title3,
+                relativeTo: .title3
+            ),
+            footnote: .custom(
+                regular,
+                size: DSFontSize.footnote,
+                relativeTo: .footnote
+            ),
+            overline: .custom(
+                regular,
+                size: DSFontSize.caption2,
+                relativeTo: .caption2
+            ),
+            displayLarge: .custom(
+                bold,
+                size: DSFontSize.displayLarge,
+                relativeTo: .largeTitle
+            ),
+            displaySmall: .custom(
+                bold,
+                size: DSFontSize.displaySmall,
+                relativeTo: .largeTitle
+            )
+        )
     }
 }

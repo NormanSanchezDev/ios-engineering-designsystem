@@ -1,5 +1,5 @@
 {
-  "originHash" : "60e609087095b46ccff4b501e91c86a115ed12be639db578bc1b693f4aabfeb6",
+  "originHash" : "5b155e1e3bb9a1968460a565bacff686c68f8e3ece5af57e5a3196870c74cd6c",
   "pins" : [
     {
       "identity" : "loremipsum-swift",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "6725a9961b56480b619c6662200bf6c401c64b82",
         "version" : "0.7.0"
+      }
+    },
+    {
+      "identity" : "lottie-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/airbnb/lottie-spm.git",
+      "state" : {
+        "revision" : "0aff16288f8dc1e3dab35cbf5cf45979673fd3df",
+        "version" : "4.6.1"
       }
     }
   ],

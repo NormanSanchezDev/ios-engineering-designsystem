@@ -1,20 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="iOS Engineering Design System">
-  <rect x="0.5" y="0.5" width="1279" height="319" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
-  <rect x="80" y="96" width="6" height="128" fill="#0A66D8"/>
-  <text x="118" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="600" letter-spacing="-1" fill="#1F2328">Design System</text>
-  <text x="118" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#59636E">SwiftUI components for iOS and macOS</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#59636E">
-    <text x="1000" y="96">DSButton</text>
-    <text x="1000" y="132">DSCard</text>
-    <text x="1000" y="168">DSField</text>
-    <text x="1000" y="204">DSImage</text>
-    <text x="1000" y="240">DSText</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF8FF"/>
+      <stop offset="0.55" stop-color="#EFE3FF"/>
+      <stop offset="1" stop-color="#F8F2FF"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7D2AE8" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B58CFA"/>
+      <stop offset="1" stop-color="#7D2AE8"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="lift" x="-20%" y="-40%" width="140%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5A1FB0" flood-opacity="0.18"/>
+    </filter>
+    <clipPath id="frame">
+      <rect width="1280" height="320" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="320" fill="url(#bg)"/>
+    <g filter="url(#blur)">
+      <circle cx="210" cy="300" r="120" fill="#7D2AE8" opacity="0.4"/>
+      <circle cx="760" cy="40" r="110" fill="#FF7AC6" opacity="0.4"/>
+      <circle cx="1130" cy="290" r="130" fill="#6FA0FF" opacity="0.45"/>
+      <circle cx="980" cy="70" r="90" fill="#B58CFA" opacity="0.55"/>
+    </g>
+    <g fill="url(#glass)" stroke="url(#rim)" stroke-width="1.2">
+      <rect x="-60" y="30" width="320" height="200" rx="36" transform="rotate(-14 100 130)"/>
+      <rect x="470" y="-70" width="240" height="150" rx="30" transform="rotate(18 590 5)"/>
+      <rect x="1020" y="196" width="320" height="190" rx="36" transform="rotate(-12 1180 290)"/>
+    </g>
+    <rect x="80" y="96" width="6" height="128" rx="3" fill="url(#accent)"/>
+    <text x="118" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="600" letter-spacing="-1" fill="#25104A">Design System</text>
+    <text x="118" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#5B4A80">SwiftUI components for iOS and macOS</text>
+    <g fill="url(#glass)" stroke="url(#rim)" stroke-width="1.2" filter="url(#lift)">
+      <rect x="760" y="70" width="150" height="150" rx="40" transform="rotate(-10 835 145)"/>
+      <rect x="880" y="40" width="130" height="130" rx="36" transform="rotate(14 945 105)" fill-opacity="0.7"/>
+      <rect x="960" y="140" width="170" height="130" rx="38" transform="rotate(-6 1045 205)"/>
+      <circle cx="1170" cy="95" r="62"/>
+      <rect x="1090" y="190" width="110" height="110" rx="32" transform="rotate(18 1145 245)" fill-opacity="0.7"/>
+    </g>
   </g>
-  <g fill="#0A66D8">
-    <rect x="972" y="83" width="12" height="12" rx="3"/>
-    <rect x="972" y="119" width="12" height="12" rx="3"/>
-    <rect x="972" y="155" width="12" height="12" rx="3"/>
-    <rect x="972" y="191" width="12" height="12" rx="3"/>
-    <rect x="972" y="227" width="12" height="12" rx="3"/>
-  </g>
+  <rect x="0.5" y="0.5" width="1279" height="319" rx="12" fill="none" stroke="#7D2AE8" stroke-opacity="0.2"/>
 </svg>

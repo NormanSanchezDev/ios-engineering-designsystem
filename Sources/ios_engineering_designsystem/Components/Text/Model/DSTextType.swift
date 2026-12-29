@@ -10,6 +10,12 @@ import SwiftUI
 /// Semantic styles of ``DSText``.
 public enum DSTextType: Sendable {
 
+    /// The title of a landing screen. Uses ``DSTypography/displayLarge``.
+    case displayLarge
+
+    /// The subtitle of a landing screen. Uses ``DSTypography/displaySmall``.
+    case displaySmall
+
     /// The main heading of a screen. Uses ``DSTypography/heading``.
     case title
 
@@ -22,6 +28,9 @@ public enum DSTextType: Sendable {
     /// Running text. Uses ``DSTypography/body``.
     case body
 
+    /// An emphasized line under a heading. Uses ``DSTypography/title``.
+    case headline
+
     /// Secondary and supporting text. Uses ``DSTypography/caption``.
     case caption
 
@@ -33,7 +42,7 @@ public enum DSTextType: Sendable {
 
     var isHeader: Bool {
         switch self {
-        case .title, .title2, .title3:
+        case .displayLarge, .displaySmall, .title, .title2, .title3, .headline:
             true
         case .body, .caption, .footnote, .overline:
             false
@@ -42,6 +51,12 @@ public enum DSTextType: Sendable {
 
     func font(in typography: DSTypography) -> Font {
         switch self {
+        case .displayLarge:
+            typography.displayLarge
+        case .displaySmall:
+            typography.displaySmall
+        case .headline:
+            typography.title
         case .title:
             typography.heading
         case .title2:

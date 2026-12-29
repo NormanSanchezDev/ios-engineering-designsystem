@@ -9,7 +9,6 @@ import SwiftUI
 
 /// Configuration of ``DSButton``.
 public struct DSButtonModel {
-
     let title: LocalizedStringResource
     let type: DSButtonType
     let systemImage: String?
